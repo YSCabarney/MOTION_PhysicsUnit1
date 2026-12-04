@@ -1942,12 +1942,12 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
   var vid=$('sb-video'), cv=$('sb-canvas'), c=cv.getContext('2d'), base=null, frames=0, dt=0;
   var mode='none', scalePts=[], mPerPx=null, marks=[];
   function msg(t){ $('sb-msg').innerHTML=t; }
-  $('sb-file').onchange=function(){ var f=this.files[0]; if(!f) return; vid.src=URL.createObjectURL(f); msg('Loading video…'); };
+  $('sb-file').onchange=function(){ var f=this.files[0]; if(!f) return; if($('sb-last')) $('sb-last').style.display='none'; vid.src=URL.createObjectURL(f); msg('Loading video…'); };
   vid.onloadedmetadata=function(){ var d=vid.duration; ['sb-start','sb-end'].forEach(function(id){ $(id).max=d.toFixed(2); $(id).step='0.01'; }); $('sb-start').value=0; $('sb-end').value=Math.min(d,2).toFixed(2); upd();
     var w=Math.min(1280,vid.videoWidth), h=Math.round(w*vid.videoHeight/vid.videoWidth); cv.width=w; cv.height=h; $('sb-tools').style.display='block';
     msg('✅ Video loaded ('+d.toFixed(2)+' s long). Drag the sliders to the moment the ball leaves the foot (start) and lands or crosses your line (end).'); seek(0).then(function(){ c.drawImage(vid,0,0,cv.width,cv.height); }); };
   vid.onerror=function(){ msg('⚠️ This browser can’t open that video. Try Safari or Chrome, or re-save it as “Most Compatible” (iPhone: Settings → Camera → Formats) or as an .mp4.'); };
-  function upd(){ var a=+$('sb-start').value, b=+$('sb-end').value, n=+$('sb-n').value; $('sb-sv').textContent=a.toFixed(2)+' s'; $('sb-ev').textContent=b.toFixed(2)+' s'; $('sb-nv').textContent=n+' frames'; $('sb-dt').textContent=b>a?((b-a)/(n-1)).toFixed(3)+' s between exposures (video time)':'end must be after start'; }
+  function upd(){ var a=+$('sb-start').value, b=+$('sb-end').value, n=+$('sb-n').value; $('sb-sv').textContent=a.toFixed(2)+' s'; $('sb-ev').textContent=b.toFixed(2)+' s'; $('sb-nv').textContent=n+' frames'; var gap=(b-a)/(n-1); $('sb-dt').innerHTML=b>a?gap.toFixed(3)+' s between exposures (video time)'+(gap>0.3?' — <b style="color:#c0392b">⚠️ too far apart: a kick is only in the air 1–3 s. Move Start to the moment the ball leaves the foot and End to when it lands.</b>':''):'end must be after start'; }
   ['sb-start','sb-end','sb-n'].forEach(function(id){ $(id).addEventListener('input',function(){ upd(); if(id!=='sb-n'){ seek(+this.value).then(function(){ c.globalCompositeOperation='source-over'; c.globalAlpha=1; c.drawImage(vid,0,0,cv.width,cv.height); }); } }); });
   function seek(t){ return new Promise(function(res){ var done=false; vid.onseeked=function(){ if(!done){ done=true; res(); } }; vid.currentTime=Math.min(t,vid.duration-0.001); setTimeout(function(){ if(!done){ done=true; res(); } },1500); }); }
   $('sb-make').onclick=async function(){ var a=+$('sb-start').value, b=+$('sb-end').value, n=+$('sb-n').value, blend=$('sb-blend').value; if(!(b>a)){ msg('⚠️ Set the end after the start.'); return; }
@@ -1958,7 +1958,7 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
       if(blend==='ghost'){ c.globalCompositeOperation='source-over'; c.globalAlpha=0.35; } else { c.globalCompositeOperation=blend; c.globalAlpha=1; }
       c.drawImage(vid,0,0,W,H); }
     c.globalCompositeOperation='source-over'; c.globalAlpha=1; base=c.getImageData(0,0,W,H); autosave('');
-    msg('✅ Done! '+n+' exposures, '+dt.toFixed(3)+' s apart in video time. <b>Slow-mo video?</b> Divide by the slow-down factor (e.g. 240 fps played at 30 fps = ×8 slower) to get real time. Now save it, or measure it below.'); };
+    msg((dt>0.3?'⚠️ Your exposures are '+dt.toFixed(2)+' s apart — most of them are probably from before or after the kick. Tighten Start and End around the ball\'s flight and press Make again. ':'✅ Done! ')+n+' exposures, '+dt.toFixed(3)+' s apart in video time. <b>Slow-mo video?</b> Divide by the slow-down factor (e.g. 240 fps played at 30 fps = ×8 slower) to get real time. Now save it, or measure it below.'); };
   $('sb-save').onclick=function(){ PL.savePNG(cv,'strobe-photo.png'); };
   $('sb-scale').onclick=function(){ if(!base){ msg('Make the strobe photo first.'); return; } mode='scale'; scalePts=[]; msg('📏 Check the distance in the box is right, then click the two ends of it on the photo (e.g. the two cones).'); };
   $('sb-mark').onclick=function(){ if(!base){ msg('Make the strobe photo first.'); return; } if(!mPerPx){ msg('Set the scale first (📏).'); return; } mode='mark'; msg('🎯 Click the center of the ball in each exposure, in order. Click “Undo” to remove the last one.'); };
@@ -1986,11 +1986,11 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
   function autosave(tableText){ clearTimeout(saveTimer); saveTimer=setTimeout(function(){
     try{ var w=Math.min(960,cv.width), h=Math.round(w*cv.height/cv.width), t=document.createElement('canvas'); t.width=w; t.height=h; t.getContext('2d').drawImage(cv,0,0,w,h);
       var rec={img:t.toDataURL('image/jpeg',0.82),table:tableText,when:new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
-      localStorage.setItem(KEY,JSON.stringify(rec)); $('sb-saved').textContent='💾 Auto-saved on this device ('+rec.when+'). You\'ll find it in the “Your last strobe photo” box above next time you open this page here.'; showLast(); }
+      localStorage.setItem(KEY,JSON.stringify(rec)); $('sb-saved').textContent='💾 Auto-saved on this device ('+rec.when+'). Next time you open this page here, it will be waiting in a “Your last strobe photo” box.'; }
     catch(e){ $('sb-saved').textContent='⚠️ This browser won\'t let the page keep a copy — use 📸 Save image and ⧉ Copy measurements before you leave.'; } },400); }
   function showLast(){ var rec=null; try{ rec=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} var box=$('sb-last'); if(!rec||!box) return;
     box.style.display='block'; $('sb-last-when').textContent=rec.when; $('sb-last-img').src=rec.img;
-    $('sb-last-table').textContent=rec.table||'(no measurements yet)';
+    $('sb-last-table').textContent=rec.table||'No measurements saved yet — you made the photo but didn\'t mark the ball. To measure, choose the video again below, make the strobe photo, then use 📏 Set scale and 🎯 Mark the ball.';
     $('sb-last-save').onclick=function(){ var a=document.createElement('a'); a.href=rec.img; a.download='strobe-photo.jpg'; document.body.appendChild(a); a.click(); a.remove(); this.textContent='✓ Saved — check your Downloads'; var b=this; setTimeout(function(){ b.textContent='📸 Save this image'; },2200); };
     $('sb-last-copy').onclick=function(){ copyText(rec.table||'',this,'⧉ Copy these measurements'); };
     $('sb-last-del').onclick=function(){ try{ localStorage.removeItem(KEY); }catch(e){} box.style.display='none'; }; }
