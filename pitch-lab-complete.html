@@ -219,6 +219,13 @@ svg text{font-family:"Work Sans",sans-serif}
 #sb-canvas{width:100%;height:auto;border-radius:12px;background:#111;cursor:crosshair;display:block}
 .pngbtn{background:transparent;color:var(--green-700);border:2px solid var(--green-500)}
 
+.copynote:empty{display:none}
+.copynote{margin:8px 0 4px;padding:10px 12px;border-radius:10px;font-size:.95rem;line-height:1.45}
+.copynote.ok{background:#e3f4e8;border:2px solid #1f8a4c}
+.copynote.warn{background:#fff4d6;border:2px solid #d9a521}
+.copynote .copyclose{margin-left:6px}
+.copymanual{margin-top:8px;background:#fff;padding:6px;border-radius:6px;overflow:auto;max-width:100%}
+
 .topnav{position:sticky;top:0;z-index:60;background:#0b2e22;display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .topnav button{white-space:nowrap;background:transparent;color:#e8efe9;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:.9rem}
 .topnav button.on{background:#f4d98a;color:#2a1f00;border-color:#f4d98a}
@@ -1310,9 +1317,8 @@ PL.Log = function(opt){
   var thead='<tr><th>#</th>'+this.cols.map(function(c){return '<th>'+c.label+'</th>';}).join('')+'<th></th></tr>';
   this.tb.innerHTML='<thead>'+thead+'</thead><tbody></tbody>';
   this.render();
-  if(opt.copyBtn) opt.copyBtn.onclick=function(){ var t=self.text(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ flash(opt.copyBtn,'✓ Copied — paste it into S1 in your worksheet'); },function(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); flash(opt.copyBtn,'✓ Copied'); }); };
+  if(opt.copyBtn) opt.copyBtn.onclick=function(){ PL.copyTable(self.rows.length?self.text():'', opt.copyBtn, opt.where||'S1 (Step 2)'); };
   if(opt.clearBtn){ var armed=false, lab=opt.clearBtn.textContent; opt.clearBtn.onclick=function(){ if(!self.rows.length) return; if(!armed){ armed=true; opt.clearBtn.textContent='Tap again to clear all trials'; setTimeout(function(){ armed=false; opt.clearBtn.textContent=lab; },3000); return; } armed=false; opt.clearBtn.textContent=lab; self.rows=[]; self.save(); }; }
-  function flash(b,t){ var o=b.textContent; b.textContent=t; setTimeout(function(){ b.textContent=o; },2200); }
 };
 PL.Log.prototype.save=function(){ try{ localStorage.setItem(this.key,JSON.stringify(this.rows)); }catch(e){} this.render(); this.onchange(); };
 PL.Log.prototype.add=function(r){ this.rows.push(r); if(this.rows.length>60) this.rows.shift(); this.save(); };
@@ -1325,6 +1331,50 @@ PL.Log.prototype.render=function(){
 };
 PL.Log.prototype.text=function(){ var self=this; var h=['Trial'].concat(this.cols.map(function(c){return c.label.replace(/<[^>]+>/g,'');})).join('\t');
   return h+'\n'+this.rows.map(function(r,i){ return [i+1].concat(self.cols.map(function(c){ return self.fmt(c,r[c.k]); })).join('\t'); }).join('\n'); };
+
+/* ---- copy a table so it pastes as a REAL table in Google Docs (and as plain text elsewhere) ---- */
+PL.copyTable = function(tsv, btn, where){
+  var lines=String(tsv||'').split('\n').filter(function(l){ return l.trim()!==''; });
+  var note=PL._copyNote(btn);
+  if(lines.length<2){ note.className='copynote warn'; note.innerHTML='⚠️ Nothing to copy yet — there are no rows in the table.'; return; }
+  var esc=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  var cell='border:1px solid #9aa79f;padding:4px 8px;font-family:Arial,sans-serif;font-size:10pt;text-align:center;';
+  var html='<table style="border-collapse:collapse">'+lines.map(function(l,i){ return '<tr>'+l.split('\t').map(function(v){ return i===0? '<th style="'+cell+'background:#d9ece0;font-weight:bold">'+esc(v)+'</th>' : '<td style="'+cell+'">'+esc(v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>';
+  var plain=lines.join('\n');
+  var paste=(/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))? 'press and hold → <b>Paste</b>' : (/Mac/.test(navigator.platform)?'press <b>⌘ + V</b>':'press <b>Ctrl + V</b>');
+  function done(){
+    var o=btn.dataset.label||(btn.dataset.label=btn.textContent); btn.textContent='✓ Copied!'; setTimeout(function(){ btn.textContent=o; },2500);
+    note.className='copynote ok';
+    note.innerHTML='<b>✓ Copied as a table ('+(lines.length-1)+' row'+(lines.length===2?'':'s')+').</b> Now: <b>1.</b> open your worksheet → <b>2.</b> click inside the <b>'+where+'</b> box → <b>3.</b> '+paste+'. <span class="small">The table appears with neat columns.'+(/^S1/.test(where)?' (Extra-credit “Go further” trials go in the ⭐ Go further box instead.)':'')+' <a href="#" class="copyclose">Got it</a></span>';
+    note.querySelector('.copyclose').onclick=function(e){ e.preventDefault(); note.className='copynote'; note.innerHTML=''; };
+  }
+  function manual(){ /* last resort: show the table selected, student copies it themselves */
+    note.className='copynote warn';
+    note.innerHTML='<b>Your browser blocked automatic copying.</b> The table below is selected — '+(/Mac/.test(navigator.platform)?'press <b>⌘ + C</b>':'press <b>Ctrl + C</b> (phone: tap <b>Copy</b>)')+', then paste it into the <b>'+where+'</b> box of your worksheet.<div class="copymanual" contenteditable="true">'+html+'</div>';
+    var box=note.querySelector('.copymanual'); try{ var r=document.createRange(); r.selectNodeContents(box); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){}
+  }
+  /* 1) synchronous copy event — works in Canvas iframes and older browsers */
+  var fired=false, ok=false;
+  function onCopy(e){ try{ e.clipboardData.setData('text/html',html); e.clipboardData.setData('text/plain',plain); e.preventDefault(); fired=true; }catch(err){} }
+  var ta=document.createElement('textarea'); ta.value=plain; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0;width:1px;height:1px;';
+  document.body.appendChild(ta); document.addEventListener('copy',onCopy,true);
+  try{ ta.focus({preventScroll:true}); ta.select(); ta.setSelectionRange(0,plain.length); ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.removeEventListener('copy',onCopy,true); ta.remove(); try{ btn.focus({preventScroll:true}); }catch(e){}
+  if(ok&&fired){ done(); return; }
+  /* 2) modern clipboard API with both formats */
+  try{
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(done,function(){
+        if(ok){ done(); } else if(navigator.clipboard.writeText){ navigator.clipboard.writeText(plain).then(done,manual); } else manual(); });
+      return;
+    }
+  }catch(e){}
+  if(ok){ done(); return; }
+  manual();
+};
+PL._copyNote=function(btn){ var row=btn.closest('.btnrow')||btn.parentNode, n=row.nextElementSibling;
+  if(!n||!n.classList.contains('copynote')){ n=document.createElement('div'); n.className='copynote'; n.setAttribute('role','status'); n.setAttribute('aria-live','polite'); row.parentNode.insertBefore(n,row.nextSibling); }
+  return n; };
 
 /* ---- scatter plotter with optional best-fit line ---- */
 PL.Plot = function(opt){
@@ -1846,7 +1896,7 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
       c.fillText(ok?(anim.lock?'⚠️ Planted — but foot locked!':'✅ Clean plant'):'💥 SLIP! Not enough grip',W/2,63); }
   }
   function showRes(){ var A=anim; $('ct-res').innerHTML=[['Result',A.slip?'💥 Slipped':A.lock?'⚠️ Planted, foot locked (high knee load)':'✅ Clean plant'],['Stopping distance',A.dStop.toFixed(2)+' m'],['Actual stop time',A.tStop.toFixed(2)+' s']].map(function(r){ return '<span class="ro"><b>'+r[0]+'</b>'+r[1]+'</span>'; }).join(''); }
-  var log=new PL.Log({key:'grip-cut',table:$('ct-table'),copyBtn:$('ct-copy'),clearBtn:$('ct-clear'),
+  var log=new PL.Log({key:'grip-cut',table:$('ct-table'),copyBtn:$('ct-copy'),where:'⭐ Go further (Step 2)',clearBtn:$('ct-clear'),
     cols:[{k:'shoe',label:'Shoe'},{k:'surf',label:'Surface'},{k:'v',label:'Speed (m/s)',num:1,dp:1},{k:'t',label:'Planned stop time (s)',num:1,dp:2},{k:'d',label:'Stop distance (m)',num:1,dp:2},{k:'res',label:'Result'}]});
   $('ct-log').onclick=function(){ log.add({shoe:{trainer:'Sneaker',turf:'Turf shoe',fg:'FG studs',sg:'SG metal'}[S.shoe],surf:GRIP.surf[S.surf],v:S.v,t:S.t,d:+anim.dStop.toFixed(2),res:anim.slip?'SLIP':anim.lock?'locked':'clean'}); this.disabled=true; };
   $('ct-go').onclick=go;
@@ -1987,13 +2037,11 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
       if(i>0){ vx=(dir*(p[0]-marks[i-1][0])*mPerPx/dt).toFixed(2); vy=(-(p[1]-marks[i-1][1])*mPerPx/dt).toFixed(2); }
       return [i+1,(i*dt).toFixed(3),x.toFixed(2),y.toFixed(2),vx,vy]; });
     $('sb-table').innerHTML='<tr><th>#</th><th>t (s, video)</th><th>x (m)</th><th>y (m)</th><th>vx (m/s)</th><th>vy (m/s)</th></tr>'+(rows.length?rows.map(function(r){ return '<tr>'+r.map(function(v){return '<td>'+v+'</td>';}).join('')+'</tr>'; }).join(''):'<tr><td colspan="6" class="small">No marks yet.</td></tr>');
-    var tableText='#\tt(s)\tx(m)\ty(m)\tvx(m/s)\tvy(m/s)\n'+rows.map(function(r){return r.join('\t');}).join('\n');
-    $('sb-copy').onclick=function(){ copyText(tableText,$('sb-copy'),'⧉ Copy measurements'); };
+    var tableText='Exposure\tt (s)\tx (m)\ty (m)\tvx (m/s)\tvy (m/s)\n'+rows.map(function(r){return r.join('\t');}).join('\n');
+    $('sb-copy').onclick=function(){ copyText(tableText,$('sb-copy')); };
     autosave(rows.length?tableText:'');
   }
-  function copyText(t,btn,label){ var ok=function(){ btn.textContent='✓ Copied — paste it into F1 (Step 3) in your worksheet'; setTimeout(function(){ btn.textContent=label; },2200); };
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(t); ok(); }); } else { fb(t); ok(); } }
-  function fb(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); }
+  function copyText(t,btn){ PL.copyTable(t,btn,'F1 (Step 3)'); }
   /* ---- keep the latest strobe photo + table on this device ---- */
   var KEY='ysc-phys-pl-strobe-last', saveTimer=null;
   function autosave(tableText){ clearTimeout(saveTimer); saveTimer=setTimeout(function(){
@@ -2005,7 +2053,7 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
     box.style.display='block'; $('sb-last-when').textContent=rec.when; $('sb-last-img').src=rec.img;
     $('sb-last-table').textContent=rec.table||'No measurements saved yet — you made the photo but didn\'t mark the ball. To measure, choose the video again below, make the strobe photo, then use 📏 Set scale and 🎯 Mark the ball.';
     $('sb-last-save').onclick=function(){ var a=document.createElement('a'); a.href=rec.img; a.download='strobe-photo.jpg'; document.body.appendChild(a); a.click(); a.remove(); this.textContent='✓ Saved — check your Downloads'; var b=this; setTimeout(function(){ b.textContent='📸 Save this image'; },2200); };
-    $('sb-last-copy').onclick=function(){ copyText(rec.table||'',this,'⧉ Copy these measurements'); };
+    $('sb-last-copy').onclick=function(){ copyText(rec.table||'',this); };
     $('sb-last-del').onclick=function(){ try{ localStorage.removeItem(KEY); }catch(e){} box.style.display='none'; }; }
   showLast();
 })();
