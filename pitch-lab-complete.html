@@ -435,7 +435,8 @@ svg text{font-family:"Work Sans",sans-serif}
       <p class="small" id="sb-saved"></p>
       <div class="dothis"><h4>✅ Done? Put it in your worksheet (Step 3, F1)</h4><ol>
         <li>Press <b>📸 Save image</b>. Where it goes: <b>laptop</b> → your Downloads folder · <b>iPhone</b> → Files app → Downloads (open it, tap Share → Save Image to put it in Photos) · <b>Android</b> → Files or Downloads.</li>
-        <li>Open your worksheet and click in the <b>F1</b> box. <b>Laptop:</b> Insert → Image → Upload from computer. <b>Phone (Google Docs app):</b> tap ✏️ → <b>+</b> → Image.</li>
+        <li>Open <b>your own copy</b> of your track's worksheet: go to <b>drive.google.com</b> (or the Google Docs app) and open the Doc you renamed <i>Last name – Bend It / Grip / Launch</i>. Scroll to <b>Step 3 · Field</b> — F1 is the first green box there. <span class="small">(No copy yet? Use the gold “Make my copy” button on your track's Start page.)</span></li>
+        <li>Click in the <b>F1</b> box. <b>Laptop:</b> Insert → Image → Upload from computer. <b>Phone (Google Docs app):</b> tap ✏️ → <b>+</b> → Image.</li>
         <li>Press <b>⧉ Copy measurements</b> and paste the table into F1 under the image.</li>
         <li>Want it on your poster? The same saved image drops straight into Canva or Adobe Express.</li></ol>
         <p class="small" style="margin:6px 0 0">This page keeps a copy of your <b>latest</b> strobe photo on this device only (look for “📂 Your last strobe photo” above). Your worksheet is the place it's safe everywhere — so do steps 1–3 before you close the page.</p></div>
@@ -1978,7 +1979,7 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
     $('sb-copy').onclick=function(){ copyText(tableText,$('sb-copy'),'⧉ Copy measurements'); };
     autosave(rows.length?tableText:'');
   }
-  function copyText(t,btn,label){ var ok=function(){ btn.textContent='✓ Copied — paste it into worksheet F1'; setTimeout(function(){ btn.textContent=label; },2200); };
+  function copyText(t,btn,label){ var ok=function(){ btn.textContent='✓ Copied — paste it into F1 (Step 3) in your worksheet'; setTimeout(function(){ btn.textContent=label; },2200); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(t); ok(); }); } else { fb(t); ok(); } }
   function fb(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); }
   /* ---- keep the latest strobe photo + table on this device ---- */
