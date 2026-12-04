@@ -210,8 +210,10 @@ svg text{font-family:"Work Sans",sans-serif}
 @media (prefers-color-scheme: dark){.art{background:linear-gradient(120deg,#3a1f33,#2a2142);border-color:#6a4570;color:#f3dcf5}}
 .art b:first-child{color:#a0247a}
 @media (prefers-color-scheme: dark){.art b:first-child{color:#ff9ad6}}
-.swatch{display:inline-flex;align-items:center;gap:8px;margin:4px 10px 4px 0;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
-.swatch i{width:26px;height:26px;border-radius:6px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.kitrow{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.kitrow svg{width:60px;height:16px}
+.kitrow .kitcopy{font-family:"IBM Plex Mono",monospace;font-size:.8rem;white-space:nowrap}
+@media(max-width:520px){.kitrow{grid-template-columns:48px 1fr}.kitrow svg{width:48px}.kitrow .kitcopy{grid-column:2;justify-self:start}}
 .wire{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .wire figure{margin:0;text-align:center}.wire svg{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
 #sb-canvas{width:100%;height:auto;border-radius:12px;background:#111;cursor:crosshair;display:block}
@@ -344,10 +346,11 @@ svg text{font-family:"Work Sans",sans-serif}
 <section class="panel" id="hub-product">
   <div class="card">
     <h2>Step 4 · Final Product (20 pts · ~30 min)</h2>
-    <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Read the four formats below and pick ONE.</li><li>Build it from what's already in your worksheet — tick off the “Every product needs just 4 things” list.</li><li>Paste the link in worksheet P1, make sure Adam can open it, and submit on Canvas by Fri Dec 18.</li></ol></div>
+    <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Read the four formats below and pick ONE.</li><li>Build it from what's already in your worksheet — tick off the “Every product needs just 4 things” list.</li><li>Paste the link in worksheet P1 (hand-drawn? paste a photo instead), make sure Adam can open it, and submit on Canvas by Fri Dec 18.</li></ol></div>
+    <details class="hint"><summary>🔗 How do I share my product so Adam can open it?</summary><div><b>Canva:</b> Share → “Anyone with the link” → Copy link. <b>Adobe Express:</b> Share → Copy link. <b>Google Slides/Docs/Drive</b> (videos and audio too): Share → General access → YSC Academy → Copy link. <b>YouTube:</b> upload as <b>Unlisted</b> → Share → Copy. <b>Hand-drawn or paper:</b> take a clear photo and paste it straight into P1 — no link needed.</div></details>
     <p>Teach what you discovered to someone who wasn't in your head for this project — a teammate, a coach, a younger player, a parent. Choose <b>one</b> format:</p>
     <div class="grid g2">
-      <div class="fmt"><h4>🎨 Poster or infographic</h4><p>One page (Canva, Adobe Express, Procreate, a Google Slide, or neat hand-drawn on paper). Your diagram, one of your numbers, a real-world fact, a tip.</p><p class="small"><b>Tip:</b> design for a locker-room wall — readable from 2 m away, with detail up close.</p><p class="small">🎨 Use the <a href="#hub-studio" data-go="hub-studio">Design Studio</a> brief, layouts and color kit.</p></div>
+      <div class="fmt"><h4>🎨 Poster or infographic</h4><p>One page (Canva, Adobe Express, Procreate, a Google Slide, or neat hand-drawn on paper). Your diagram, one of your numbers, a real-world fact, a tip.</p><p class="small"><b>Tip:</b> design for a locker-room wall — readable from 2 m away, with detail up close.</p><p class="small">🎨 Use the <a href="#hub-studio" data-go="hub-studio">Design Studio</a> brief, layouts and arrow colors.</p></div>
       <div class="fmt"><h4>🎬 Short video</h4><p>45–60 seconds, like a TV analyst. Use your field clip, a pro clip or a sim recording, and explain the physics out loud.</p><p class="small"><b>Tip:</b> CapCut, iMovie or Canva video all work. Upload unlisted to YouTube or to Google Drive.</p></div>
       <div class="fmt"><h4>🛠 Design sketch</h4><p>Sketch something new — a ball, a soleplate, a training gadget — with labels, plus 3–4 sentences on how the physics makes it work.</p><p class="small"><b>Tip:</b> state a design goal with a number (e.g. “μ between 1.0 and 1.25 on 3G turf”).</p></div>
       <div class="fmt"><h4>✍️ Short article or podcast</h4><p>200–300 words, or a 1–2 minute audio clip. Hook with a real moment, explain the physics, use your number, end with a tip.</p><p class="small"><b>Tip:</b> interview a teammate or coach for a quote — and test their beliefs against your data.</p></div>
@@ -384,7 +387,7 @@ svg text{font-family:"Work Sans",sans-serif}
       <tr><td>Tip for players</td><td>Specific and based on your data</td><td>Generic (“practice more”)</td><td>2</td></tr>
     </table></div>
     <h3>How to submit (Fri Dec 18)</h3>
-    <ol class="steps"><li>Paste your Final Product link into your worksheet (Q P1) and make sure Adam can open it.</li><li>Share your worksheet with Adam (or download as PDF).</li><li>Submit the worksheet link/PDF on the Canvas assignment.</li></ol>
+    <ol class="steps"><li>Paste your Final Product link into your worksheet (P1) and make sure Adam can open it (hand-drawn work: paste a photo instead).</li><li>In your worksheet: <b>Share</b> → General access → <b>YSC Academy</b> → <b>Copy link</b>. (Or File → Download → PDF.)</li><li>Paste the link — or upload the PDF — in the Pitch Lab assignment on Canvas.</li></ol>
   </div>
 </section>
 
@@ -395,7 +398,7 @@ svg text{font-family:"Work Sans",sans-serif}
     <div class="grid g3">
       <div class="mini"><h4>📸 Step 2 · Save sim images</h4>Every simulator and graph has a <b>📸 Save image</b> button. You get a clean PNG of your best kick, rig test or graph — ready to drop into Canva or a video.</div>
       <div class="mini"><h4>🎞 Step 3 · Strobe photo</h4>Option 3 in every track: film one kick or sprint, then use the <b>Strobe Photo Maker</b> below to turn it into one multi-exposure image. It's art <i>and</i> your data.</div>
-      <div class="mini"><h4>🖼 Step 4 · Poster or infographic</h4>Pick the poster format for your Final Product and use the brief, layouts and color kit below.</div>
+      <div class="mini"><h4>🖼 Step 4 · Poster or infographic</h4>Pick the poster format for your Final Product and use the brief, layouts and arrow colors below.</div>
     </div>
   </div>
 
@@ -438,7 +441,7 @@ svg text{font-family:"Work Sans",sans-serif}
         <li>Open <b>your own copy</b> of your track's worksheet: go to <b>drive.google.com</b> (or the Google Docs app) and open the Doc you renamed <i>Last name – Bend It / Grip / Launch</i>. Scroll to <b>Step 3 · Field</b> — F1 is the first green box there. <span class="small">(No copy yet? Use the gold “Make my copy” button on your track's Start page.)</span></li>
         <li>Click in the <b>F1</b> box. <b>Laptop:</b> Insert → Image → Upload from computer. <b>Phone (Google Docs app):</b> tap ✏️ → <b>+</b> → Image.</li>
         <li>Press <b>⧉ Copy measurements</b> and paste the table into F1 under the image.</li>
-        <li>Want it on your poster? The same saved image drops straight into Canva or Adobe Express.</li></ol>
+        <li>Want it on your poster? The same saved image drops straight into Canva or Adobe Express.</li><li><b>Then go back to your track</b> (top menu → Bend It / Grip / Launch → 3 · Field) and answer <b>F2</b>.</li></ol>
         <p class="small" style="margin:6px 0 0">This page keeps a copy of your <b>latest</b> strobe photo on this device only (look for “📂 Your last strobe photo” above). Your worksheet is the place it's safe everywhere — so do steps 1–3 before you close the page.</p></div>
       <p class="small">Distances count <b>forward</b> (the direction the ball travels) as positive, whichever way it moves across the screen. Times are video times. If you filmed in slow-mo (e.g. 240 fps played back at 30 fps), divide the times by the slow-down factor (×8) and multiply the speeds by it.</p>
     </div>
@@ -459,28 +462,26 @@ svg text{font-family:"Work Sans",sans-serif}
       <figure><svg viewBox="0 0 180 240"><rect x="10" y="10" width="160" height="26" rx="4" fill="#0f3b2c"/><rect x="10" y="44" width="96" height="60" rx="6" fill="#f4d98a"/><rect x="112" y="44" width="58" height="60" rx="6" fill="#d9ece0"/><rect x="10" y="110" width="58" height="60" rx="6" fill="#d9ece0"/><rect x="74" y="110" width="96" height="60" rx="6" fill="#cfe0ff"/><rect x="10" y="176" width="96" height="54" rx="6" fill="#d9ece0"/><rect x="112" y="176" width="58" height="54" rx="6" fill="#e0662b"/><path d="M60 74 L140 74 L40 140 L140 140 L60 200" stroke="#9a55c9" stroke-width="3" fill="none" stroke-dasharray="5 4"/></svg><figcaption class="small"><b>Z-pattern story</b> — reads like a comic: question → test → answer</figcaption></figure>
       <figure><svg viewBox="0 0 180 240"><rect x="10" y="10" width="160" height="26" rx="4" fill="#0f3b2c"/><rect x="10" y="44" width="160" height="110" rx="6" fill="#cfe0ff"/><polyline points="24,140 54,120 84,96 114,80 144,70" fill="none" stroke="#2f6fd0" stroke-width="3"/><circle cx="54" cy="120" r="3" fill="#2f6fd0"/><circle cx="114" cy="80" r="3" fill="#2f6fd0"/><rect x="10" y="160" width="78" height="70" rx="6" fill="#f4d98a"/><rect x="92" y="160" width="78" height="70" rx="6" fill="#d9ece0"/></svg><figcaption class="small"><b>Data-forward</b> — your graph is the star</figcaption></figure>
     </div>
-    <h4 style="margin-top:16px">Pitch Lab color kit</h4>
-    <p class="small">Use the same colors as the sims so anyone can read your arrows. Click a code to copy it.</p>
+    <h4 style="margin-top:16px">Arrow colors (optional)</h4>
+    <p class="small">Want your arrows to match the Pitch Lab diagrams? Give each <b>kind</b> of arrow one color and keep it the same everywhere on your poster. Drawing on paper? Just pick one marker per arrow type and add a little color key in a corner.</p>
     <div id="swatches">
-      <span class="swatch"><i style="background:#d9a521"></i><b>v</b> / Magnus / pull <code>#D9A521</code></span>
-      <span class="swatch"><i style="background:#1f8a4c"></i><b>vₓ</b> sideways velocity <code>#1F8A4C</code></span>
-      <span class="swatch"><i style="background:#2f6fd0"></i><b>vᵧ</b> / weight <code>#2F6FD0</code></span>
-      <span class="swatch"><i style="background:#7a4fc4"></i><b>N</b> normal force <code>#7A4FC4</code></span>
-      <span class="swatch"><i style="background:#d6453d"></i><b>f</b> friction / drag <code>#D6453D</code></span>
-      <span class="swatch"><i style="background:#0f3b2c"></i>Pitch Lab green <code>#0F3B2C</code></span>
-      <span class="swatch"><i style="background:#9a55c9"></i>Bend It <code>#9A55C9</code></span>
-      <span class="swatch"><i style="background:#e0662b"></i>Grip <code>#E0662B</code></span>
-      <span class="swatch"><i style="background:#2f6fd0"></i>Launch <code>#2F6FD0</code></span>
+      <div class="kitrow"><svg viewBox="0 0 60 16" aria-hidden="true"><line x1="2" y1="8" x2="48" y2="8" stroke="#d9a521" stroke-width="4"/><path d="M46 2 L58 8 L46 14 Z" fill="#d9a521"/></svg><span><b>Gold — speed (v) or Magnus pull</b><br><span class="small">the ball’s velocity, or the sideways spin force in Bend It</span></span><button class="ghost kitcopy" data-code="#D9A521">Copy #D9A521</button></div>
+      <div class="kitrow"><svg viewBox="0 0 60 16" aria-hidden="true"><line x1="2" y1="8" x2="48" y2="8" stroke="#1f8a4c" stroke-width="4"/><path d="M46 2 L58 8 L46 14 Z" fill="#1f8a4c"/></svg><span><b>Green — forward speed (vₓ)</b><br><span class="small">the across-the-ground part of the velocity</span></span><button class="ghost kitcopy" data-code="#1F8A4C">Copy #1F8A4C</button></div>
+      <div class="kitrow"><svg viewBox="0 0 60 16" aria-hidden="true"><line x1="2" y1="8" x2="48" y2="8" stroke="#2f6fd0" stroke-width="4"/><path d="M46 2 L58 8 L46 14 Z" fill="#2f6fd0"/></svg><span><b>Blue — up/down speed (vᵧ) or weight (W)</b><br><span class="small">gravity pulling down, or the vertical part of the velocity</span></span><button class="ghost kitcopy" data-code="#2F6FD0">Copy #2F6FD0</button></div>
+      <div class="kitrow"><svg viewBox="0 0 60 16" aria-hidden="true"><line x1="2" y1="8" x2="48" y2="8" stroke="#7a4fc4" stroke-width="4"/><path d="M46 2 L58 8 L46 14 Z" fill="#7a4fc4"/></svg><span><b>Purple — normal force (N)</b><br><span class="small">the ground pushing up on your boot in Grip</span></span><button class="ghost kitcopy" data-code="#7A4FC4">Copy #7A4FC4</button></div>
+      <div class="kitrow"><svg viewBox="0 0 60 16" aria-hidden="true"><line x1="2" y1="8" x2="48" y2="8" stroke="#d6453d" stroke-width="4"/><path d="M46 2 L58 8 L46 14 Z" fill="#d6453d"/></svg><span><b>Red — friction (f) or drag</b><br><span class="small">anything that slows the ball or the player</span></span><button class="ghost kitcopy" data-code="#D6453D">Copy #D6453D</button></div>
+      <div class="kitrow"><svg viewBox="0 0 60 16" aria-hidden="true"><rect x="2" y="1" width="56" height="14" rx="3" fill="#0f3b2c"/></svg><span><b>Dark green — headline bar or background</b><br><span class="small">not for arrows — use it for titles and backgrounds</span></span><button class="ghost kitcopy" data-code="#0F3B2C">Copy #0F3B2C</button></div>
     </div>
-    <h4 style="margin-top:16px">Rules for great science graphics</h4>
+    <details class="hint"><summary>🎨 What do I do with a color code like #D6453D?</summary><div>It tells a design app the exact color. Press <b>Copy</b>, then: <b>Canva</b> — select your arrow or text → click the color square → paste into the <b>#</b> box. <b>Adobe Express</b> — Color → the <b>#</b> box → paste. <b>Google Slides</b> — Fill or line color → <b>Custom</b> → paste into Hex. <b>Procreate</b> — Colors → Value → paste into Hex.</div></details>
+    <h4 style="margin-top:16px">Before you submit, check your poster</h4>
     <ul class="checklist">
-      <li><b>Arrows mean something:</b> longer arrow = bigger force or speed. Label every one (F<sub>Magnus</sub>, W, N, f, vₓ…).</li>
+      <li><b>Arrows mean something:</b> a longer arrow = a bigger force or speed. Label every one (F<sub>Magnus</sub>, W, N, f, vₓ…).</li>
       <li><b>Units on everything</b> — numbers, axes, labels.</li>
       <li><b>Same color = same thing</b> everywhere on your poster.</li>
-      <li><b>Graphs:</b> title, labeled axes with units, your real data points (not a sketch).</li>
-      <li><b>One big idea</b> per poster. If someone reads only the headline and the hero image, they should get it.</li>
-      <li><b>Contrast:</b> dark text on light, or light on dark — test by squinting.</li>
-      <li><b>Hand-drawn is welcome.</b> A great sketch photographed well beats a clip-art collage.</li>
+      <li><b>Graphs:</b> a title, labeled axes with units, and your real data points (not a sketch).</li>
+      <li><b>One big idea.</b> Someone who reads only your headline and looks at your main picture should get it.</li>
+      <li><b>Easy to read:</b> dark text on a light background, or light on dark. Step back 2 m and squint — can you still read it?</li>
+      <li><b>Hand-drawn is welcome.</b> A great sketch, photographed well, beats a clip-art collage.</li>
     </ul>
     <p class="small"><b>Free tools:</b> Canva (free for students), Adobe Express, Photopea (free Photoshop in a browser), Procreate or Sketchbook, Google Slides with a custom page size.</p>
   </div>
@@ -512,7 +513,7 @@ svg text{font-family:"Work Sans",sans-serif}
 
 <!-- ================= START ================= -->
 <section class="panel" id="bend-start">
-  <div class="shead"><div class="mono">STEP 0 · 15 MINUTES</div><h2>Your mission</h2><p>By Dec 18 you'll be able to explain — with your own data — exactly how much a ball bends, why it bends, and how pros (and ball designers) use it.</p></div>
+  <div class="shead"><div class="mono">STEP 0 · 5 MINUTES</div><h2>Your mission</h2><p>By Dec 18 you'll be able to explain — with your own data — exactly how much a ball bends, why it bends, and how pros (and ball designers) use it.</p></div>
   <div class="card" id="bend-start-txt">
     <button class="listen" data-target="bend-start-txt" data-title="Start here">🔊 Listen</button>
     <div class="path"><h3>✅ Your path — about 1½ hours total</h3>
@@ -523,7 +524,7 @@ svg text{font-family:"Work Sans",sans-serif}
       <label><input type="checkbox" data-tick="bend5"> <span><b>Part 2 (by Fri Dec 18) · Step 4 Final Product:</b> one poster, short video, sketch or article → paste the link in P1. <i>~30 min</i></span></label>
       <label><input type="checkbox" data-tick="bend6"> <span><b>Submit</b> your worksheet + product link on Canvas by <b>Fri Dec 18</b>.</span></label>
     </div>
-    <div class="art"><b>🎨 Into art or design?</b> Look for the pink boxes. Every sim has a <b>📸 Save image</b> button for clean graphics, Step 3 has a <b>Strobe photo</b> option that turns your own kick into a multi-exposure image, and the <a href="#hub-studio">Design Studio</a> has a poster brief, layouts and a color kit.</div>
+    <div class="art"><b>🎨 Into art or design?</b> Look for the pink boxes. Every sim has a <b>📸 Save image</b> button for clean graphics, Step 3 has a <b>Strobe photo</b> option that turns your own kick into a multi-exposure image, and the <a href="#hub-studio">Design Studio</a> has a poster brief, layouts and arrow colors.</div>
     <h3>The big question</h3>
     <p class="big-formula" style="font-size:1.25rem">How can a ball that's kicked <i>straight</i> end up 3 or 4 meters to the side by the time it reaches goal?</p>
     <p>Newton's 1st law says a moving object keeps going in a straight line <b>unless a force acts on it</b>. So something is pushing that ball sideways mid-flight. Your job: find that force, measure it, and explain it.</p>
@@ -640,9 +641,10 @@ svg text{font-family:"Work Sans",sans-serif}
     <details class="hint"><summary>💡 Hint for #2</summary><div>Picture the foot sweeping across the ball from right to left. Which way is the <i>front</i> of the ball spinning?</div></details>
   </div>
 
-  <div class="art"><b>🎨 Designers:</b> make your L1 drawing neat and bold — it can become the main graphic on your final poster. Use the <a href="#hub-studio">Pitch Lab color kit</a> so your arrows match the sims.</div>
+  <div class="art"><b>🎨 Designers:</b> make your L1 drawing neat and bold — it can become the main graphic on your final poster. Use the <a href="#hub-studio">arrow colors in the Design Studio</a> so your arrows match the Pitch Lab diagrams.</div>
   <div class="q"><div class="q-h">Learn question (5 pts)<span class="q-chip">Doc Q L1</span></div><div class="q-b">
     <p><b>L1.</b> Draw a top-view free-body diagram of a ball curling left during a free kick (show velocity direction separately). Label drag and Magnus force. Snap a photo or draw it digitally and paste it in your Doc. <i>(Hand-drawn is perfect.)</i></p>
+    <details class="hint"><summary>📷 How do I get a photo of my drawing into my worksheet?</summary><div><b>On your phone (easiest):</b> open your worksheet in the Google Docs app → tap ✏️ → tap where L1’s box is → <b>+</b> → <b>Image</b> → <b>From camera</b> (or <b>From photos</b>).<br><b>On a laptop:</b> click in the box → <b>Insert → Image → Upload from computer</b> (AirDrop or email the photo to yourself first), or <b>Insert → Image → Camera</b> to snap it with your webcam.</div></details>
   </div></div>
   <div class="btnrow"><button data-go="bend-lab">Next → Step 2 Sim Lab</button></div>
 </section>
@@ -650,7 +652,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <!-- ================= LAB ================= -->
 <section class="panel" id="bend-lab">
   <div class="shead"><div class="mono">STEP 2 · SIM LAB · 15 PTS · ~30 MIN</div><h2>The Free-Kick Wind Tunnel</h2><p>A physics engine runs gravity + drag + Magnus 500 times per second of flight. You control the strike, it shows you the truth.</p></div>
-<div class="dothis"><h4>Do this · Step 2 (~30 min)</h4><ol><li>Do the <b>one experiment</b> marked “Your experiment” below the sim: run the trials, press 📋 Log after each one.</li><li>Press <b>⧉ Copy data</b> and paste it into your worksheet (or press 📸 Save image on the graph).</li><li>Answer S1 and S2. <b>Done!</b></li></ol><p class="small" style="margin:6px 0 0">Want more? The “Go further” experiments are optional extra credit. On a phone, turn it sideways.</p></div>
+<div class="dothis"><h4>Do this · Step 2 (~30 min)</h4><ol><li>Scroll to <b>⭐ Your experiment</b> (below the data table) and read its setup. Press <b>Clear table</b> first if there are old trials in it.</li><li>Run the trials; press <b>📋 Log this trial</b> after each one.</li><li>Press <b>⧉ Copy data</b> and paste it into the <b>S1</b> box of your worksheet (Step 2). Want the graph too? Press <b>📸 Save image</b> under the graph — it goes to your Downloads (iPhone: Files app → Downloads) — then in your worksheet: Insert → Image → Upload.</li><li>Answer S1 and S2 in your worksheet. <b>Done!</b></li></ol><p class="small" style="margin:6px 0 0">Want more? The “Go further” experiments are optional extra credit. On a phone, turn it sideways.</p></div>
   <div class="card">
     <p class="small phone-only">📱 Turn your phone sideways for a bigger view of the sim.</p>
     <div class="simwrap"><canvas id="fk" aria-label="Free kick simulator, broadcast camera view"></canvas></div>
@@ -687,28 +689,28 @@ svg text{font-family:"Work Sans",sans-serif}
   <div class="card">
     <h3>📊 Your data</h3>
     <div class="tablewrap"><table class="logtab" id="fk-log"></table></div>
-    <div class="btnrow"><button id="fk-copy" class="gold">⧉ Copy data for my Doc</button><button id="fk-clear" class="ghost">Clear table</button></div>
-    <p class="small">Your trials are saved in this browser. The Copy button gives tab-separated data — paste it into the table in your worksheet (or into Google Sheets to make your own graph).</p>
+    <div class="btnrow"><button id="fk-copy" class="gold">⧉ Copy data for my worksheet</button><button id="fk-clear" class="ghost">Clear table</button></div>
+    <p class="small">Your trials are saved in this browser on <b>this device only</b> — copy them into your worksheet before you switch devices. The Copy button gives tab-separated data — paste it into the table in your worksheet (or into Google Sheets to make your own graph).</p>
     <div class="plotbox"><div class="axes">Graph <select id="fk-y"></select> vs <select id="fk-x"></select> <label><input type="checkbox" id="fk-fit"> best-fit line</label></div><canvas id="fk-plot"></canvas><div class="btnrow"><button class="pngbtn" data-png="fk-plot" data-name="bend-it-graph">📸 Save image</button><span class="small">Saves your graph as a picture for your worksheet or poster.</span></div><div class="small" id="fk-fitout"></div></div>
   </div>
 
   <div class="exp"><h4><span class="tag core">⭐ Your experiment</span>Spin vs. bend</h4>
-    <p>Keep distance, speed, angle and aim the same. Run <b>4 kicks</b> with sidespin 0, 4, 8 and 12 rev/s (or 0 down to −12). Log each one. Graph Bend vs. Sidespin.</p>
+    <p>Press the <b>Textbook curler</b> quick setup first, then only change <b>Sidespin</b> — keep distance, speed, angle and aim the same. Run <b>4 kicks</b> with sidespin 0, 4, 8 and 12 rev/s (or 0 down to −12). Log each one. Graph Bend vs. Sidespin.</p>
     <div class="q"><div class="q-h">Questions (answer in your worksheet)<span class="q-chip">Doc Q S1–S2</span></div><div class="q-b"><p><b>S1.</b> Paste your data table and your graph of Bend vs. Sidespin. Which settings did you keep the same?</p><p><b>S2.</b> Describe the pattern: what happens to the bend as spin goes up? Explain <i>why</i> using the Magnus force (or Newton's 3rd law).</p></div></div>
   </div>
   <details class="hint" style="margin-top:16px"><summary>⭐ Go further — optional extra credit (+1 each, up to +2)</summary><div><div class="exp"><h4><span class="tag core">Exp B</span>Speed vs. bend (prediction first!)</h4>
     <p><b>Before you test:</b> write in your Doc whether a <i>harder</i> kick with the same spin will bend <b>more</b> or <b>less</b>, and why. Then hold sidespin at 8 rev/s and test speeds 18 → 34 m/s. Watch the <i>Time</i> column.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Did the harder kicks bend <b>more</b> or <b>less</b>? Explain using both F<sub>Magnus</sub> and the time the ball was in the air.</p>
   </div><div class="exp"><h4><span class="tag core">Exp C</span>Prediction vs. sim (your free-fall equations, sideways)</h4>
     <p>Pick one of your logged kicks. Use the sim's <b>Magnus force at kick</b> and <b>time to goal line</b> to predict bend with a = F/m and d = ½at². Compare to the sim's measured bend.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Show your prediction (a = F ÷ m, then d = ½·a·t²) next to the sim’s bend. Which was bigger, and why? (Hint: does the ball keep its starting speed?)</p>
     <details class="hint"><summary>💡 Hint</summary><div>The Magnus force at kick uses the <i>starting</i> speed. Does the ball keep that speed all the way to goal? And what does F<sub>Magnus</sub> depend on?</div></details>
   </div><div class="exp"><h4><span class="tag core">Exp D</span>Knuckleball: three balls, one kick</h4>
     <p>Load the <b>Knuckleball</b> setup (zero spin). Kick it 3 times with each ball type without changing anything. Record where it crosses the goal line (look at the top view / “sideways” in the HUD at the end).</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> For each ball, give the spread (biggest − smallest crossing point). Which ball was most unpredictable? Connect it to the NASA case.</p>
   </div><div class="exp"><h4><span class="tag gold" style="background:var(--gold-100);color:#7a5a00">Bonus · optional</span>Beat the wall (+1 extra credit)</h4>
     <p>Score from <b>three different spots</b> (change distance and position). At least one must go <i>around</i> the wall using bend, not over it. Screenshot each GOAL! banner with the settings visible. </p>
-  </div></div></details>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Paste your three GOAL! screenshots with the settings showing.</p></div></div></details>
 
   
   <div class="btnrow"><button data-go="bend-field">Next → Step 3 Field / Film</button></div>
@@ -740,7 +742,7 @@ svg text{font-family:"Work Sans",sans-serif}
       </ol></div>
     <div class="opt"><h4>🎨 Option 3 · Strobe photo (art + data)</h4>
       <p><b>Great for designers.</b> You make one multi-exposure image of your curler — a real piece of art — and measure it.</p>
-      <ol class="steps"><li>Set two cones 1 m apart at your target, 15 m away (that gap is your ruler).</li><li>Have a friend film from <b>behind and above you</b> (standing on a bench), phone held still. Kick a curler (keep your best try).</li><li>Open the <a href="#hub-studio">Design Studio → Strobe Photo Maker</a>, upload your best clip, make a 8–10 exposure strobe photo.</li><li>Set the scale with the 1 m cone gap, then mark the ball. Measure the bend at the target and the flight time.</li><li>Save the image — it can be the centerpiece of your final poster.</li></ol></div>
+      <ol class="steps"><li>Set two cones 1 m apart at your target, 15 m away (that gap is your ruler).</li><li>Have a friend film from <b>behind and above you</b> (standing on a bench), phone held still. Kick a curler (keep your best try).</li><li>Open the <a href="#hub-studio">Design Studio → Strobe Photo Maker</a>, upload your best clip, make a 8–10 exposure strobe photo.</li><li>Set the scale with the 1 m cone gap, then mark the ball. Measure the bend at the target and the flight time.</li><li>Save the image — it can be the centerpiece of your final poster.</li><li><b>Then come back here</b> (top menu → your track → 3 · Field) and answer F1 and F2. The Design Studio shows you how to get the image and numbers into F1.</li></ol></div>
   </div>
   <div class="q"><div class="q-h">Field questions (10 pts)<span class="q-chip">Doc Q F1–F2</span></div><div class="q-b"><p><b>F1.</b> Your photo, strobe image or clip link, plus your measurements:</p><ul><li>Bend: about how far the ball curved (m)</li><li>Distance of the kick (m)</li><li>Flight time (s)</li></ul><p><b>F2.</b> In 2–3 sentences: how does your real result compare to the sim? Name one thing that could make your measurement a bit off.</p></div></div>
   <div class="btnrow"><button data-go="bend-product">Next → Step 4 Final Product</button></div>
@@ -749,7 +751,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <!-- ================= PRODUCT ================= -->
 <section class="panel" id="bend-product">
   <div class="shead"><div class="mono">STEP 4 · FINAL PRODUCT · 20 PTS · ~30 MIN</div><h2>Show the world what you found</h2><p>Pick the format that fits you — designer, filmmaker, engineer or writer. Same physics standard for all of them.</p></div>
-  <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Open the <a href="#hub-product">hub → Final Product</a> and pick ONE format. (Designers: also open the <a href="#hub-studio">Design Studio</a>.)</li><li>Build it using what's already in your worksheet. Tick off every item in the list below.</li><li>Paste the link in worksheet P1 and make sure Adam can open it.</li><li>Submit your worksheet on Canvas by Fri Dec 18.</li></ol></div>
+  <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Open the <a href="#hub-product">hub → Final Product</a> and pick ONE format. (Designers: also open the <a href="#hub-studio">Design Studio</a>.)</li><li>Build it using what's already in your worksheet. Tick off every item in the list below.</li><li>Paste the link in worksheet <b>P1</b> (Step 4) and make sure Adam can open it — see “How do I share it?” below. Hand-drawn poster? Paste a photo of it in P1 instead.</li><li>Submit your worksheet on Canvas by Fri Dec 18 — see “How do I submit?” below.</li></ol></div>
   <div class="card">
     <p>The full menu of formats, the rubric and examples are on the <a href="#hub-product">Pitch Lab hub → Final Product</a>. For <b>Bend It</b>, your product needs just these 4 things:</p>
     <ul class="checklist"><li>A labeled diagram of the forces on a curling ball (your L1 drawing works!).</li><li>One number from <b>your</b> Sim Lab or field test (e.g. “8 rev/s of spin bent my kick 3.0 m”).</li><li>A real-world case in 1–2 sentences (Roberto Carlos or NASA’s World Cup balls) with the source.</li><li>One tip for players: how to strike the ball to bend it more (or knuckle it).</li></ul>
@@ -758,6 +760,8 @@ svg text{font-family:"Work Sans",sans-serif}
       <div class="mini t-water"><h4>🛠 Engineering idea</h4>Pitch a new match ball. Which surface/panel design do you want for a <i>keeper-friendly</i> ball vs. a <i>striker-friendly</i> ball? Try the Knuckleball setup in the sim with each ball.</div>
     </div>
     <div class="q"><div class="q-h">Submit<span class="q-chip">Doc Q P1</span></div><div class="q-b"><p><b>P1.</b> Paste the link to your final product (Canva, Adobe Express, YouTube unlisted, Google Slides, etc.) and set it so Adam can view it. Then submit your worksheet on Canvas.</p></div></div>
+    <details class="hint"><summary>🔗 How do I share my product so Adam can open it?</summary><div><b>Canva:</b> Share → “Anyone with the link” → Copy link. <b>Adobe Express:</b> Share → Copy link. <b>Google Slides/Docs/Drive</b> (videos and audio too): Share → General access → YSC Academy → Copy link. <b>YouTube:</b> upload as <b>Unlisted</b> → Share → Copy. <b>Hand-drawn or paper:</b> take a clear photo and paste it straight into P1 — no link needed.</div></details>
+    <details class="hint"><summary>📤 How do I submit my worksheet?</summary><div>In your worksheet, click <b>Share</b> → under “General access” choose <b>YSC Academy</b> (anyone in YSC with the link) → <b>Copy link</b> → paste that link into the Pitch Lab assignment on Canvas. <i>Or</i> File → Download → PDF and upload the PDF to Canvas.</div></details>
   </div>
 </section>
 
@@ -805,7 +809,7 @@ svg text{font-family:"Work Sans",sans-serif}
 </nav>
 
 <section class="panel" id="grip-start">
-  <div class="shead"><div class="mono">STEP 0 · 15 MINUTES</div><h2>Your mission</h2><p>By Dec 18 you'll measure traction like a sports-surface engineer, explain why you slip, and recommend the right boot for the right surface — with your own data.</p></div>
+  <div class="shead"><div class="mono">STEP 0 · 5 MINUTES</div><h2>Your mission</h2><p>By Dec 18 you'll measure traction like a sports-surface engineer, explain why you slip, and recommend the right boot for the right surface — with your own data.</p></div>
   <div class="card" id="grip-start-txt">
     <button class="listen" data-target="grip-start-txt" data-title="Start here">🔊 Listen</button>
     <div class="path"><h3>✅ Your path — about 1½ hours total</h3>
@@ -816,7 +820,7 @@ svg text{font-family:"Work Sans",sans-serif}
       <label><input type="checkbox" data-tick="grip5"> <span><b>Part 2 (by Fri Dec 18) · Step 4 Final Product:</b> one poster, short video, sketch or article → paste the link in P1. <i>~30 min</i></span></label>
       <label><input type="checkbox" data-tick="grip6"> <span><b>Submit</b> your worksheet + product link on Canvas by <b>Fri Dec 18</b>.</span></label>
     </div>
-    <div class="art"><b>🎨 Into art or design?</b> Look for the pink boxes. Every sim has a <b>📸 Save image</b> button for clean graphics, Step 3 has a <b>Strobe photo</b> option that turns your own kick into a multi-exposure image, and the <a href="#hub-studio">Design Studio</a> has a poster brief, layouts and a color kit.</div>
+    <div class="art"><b>🎨 Into art or design?</b> Look for the pink boxes. Every sim has a <b>📸 Save image</b> button for clean graphics, Step 3 has a <b>Strobe photo</b> option that turns your own kick into a multi-exposure image, and the <a href="#hub-studio">Design Studio</a> has a poster brief, layouts and arrow colors.</div>
     <h3>The big question</h3>
     <p class="big-formula" style="font-size:1.25rem">Why do you slip on wet grass in molded studs but not in screw-ins — and why might the “grippiest” boot be the most dangerous one?</p>
     <p>To speed up, stop or change direction, something has to push you sideways. On a soccer pitch, the <b>only</b> horizontal force available is the ground pushing back on your boots. Newton's 2nd law decides the rest.</p>
@@ -905,16 +909,17 @@ svg text{font-family:"Work Sans",sans-serif}
     <div class="btnrow"><button class="do-check">Check my answers</button></div><div class="fb"></div>
     <details class="hint"><summary>💡 Hint for #4</summary><div>μ<sub>s</sub> is the ratio of the peak sideways force to the normal force. Which number goes on top?</div></details>
   </div>
-  <div class="art"><b>🎨 Designers:</b> make your L1 drawing neat and bold — it can become the main graphic on your final poster. Use the <a href="#hub-studio">Pitch Lab color kit</a> so your arrows match the sims.</div>
+  <div class="art"><b>🎨 Designers:</b> make your L1 drawing neat and bold — it can become the main graphic on your final poster. Use the <a href="#hub-studio">arrow colors in the Design Studio</a> so your arrows match the Pitch Lab diagrams.</div>
   <div class="q"><div class="q-h">Learn question (5 pts)<span class="q-chip">Doc Q L1</span></div><div class="q-b">
     <p><b>L1.</b> Draw a free-body diagram of a player braking to a stop (side view). Label weight, normal force and friction — and show which way friction points. Hand-drawn photo is perfect.</p>
+    <details class="hint"><summary>📷 How do I get a photo of my drawing into my worksheet?</summary><div><b>On your phone (easiest):</b> open your worksheet in the Google Docs app → tap ✏️ → tap where L1’s box is → <b>+</b> → <b>Image</b> → <b>From camera</b> (or <b>From photos</b>).<br><b>On a laptop:</b> click in the box → <b>Insert → Image → Upload from computer</b> (AirDrop or email the photo to yourself first), or <b>Insert → Image → Camera</b> to snap it with your webcam.</div></details>
   </div></div>
   <div class="btnrow"><button data-go="grip-lab">Next → Step 2 Sim Lab</button></div>
 </section>
 
 <section class="panel" id="grip-lab">
   <div class="shead"><div class="mono">STEP 2 · SIM LAB · 15 PTS · ~30 MIN</div><h2>The Traction Lab</h2><p>Two machines: a traction rig that measures μ, and a sprint test that shows what μ means for a real player.</p></div>
-<div class="dothis"><h4>Do this · Step 2 (~30 min)</h4><ol><li>Do the <b>one experiment</b> marked “Your experiment” below the sim: run the trials, press 📋 Log after each one.</li><li>Press <b>⧉ Copy data</b> and paste it into your worksheet (or press 📸 Save image on the graph).</li><li>Answer S1 and S2. <b>Done!</b></li></ol><p class="small" style="margin:6px 0 0">Want more? The “Go further” experiments are optional extra credit. On a phone, turn it sideways.</p></div>
+<div class="dothis"><h4>Do this · Step 2 (~30 min)</h4><ol><li>Scroll to <b>⭐ Your experiment</b> (below the data table) and read its setup. Press <b>Clear table</b> first if there are old trials in it.</li><li>Run the trials; press <b>📋 Log this trial</b> after each one.</li><li>Press <b>⧉ Copy data</b> and paste it into the <b>S1</b> box of your worksheet (Step 2). Want the graph too? Press <b>📸 Save image</b> under the graph — it goes to your Downloads (iPhone: Files app → Downloads) — then in your worksheet: Insert → Image → Upload.</li><li>Answer S1 and S2 in your worksheet. <b>Done!</b></li></ol><p class="small" style="margin:6px 0 0">Want more? The “Go further” experiments are optional extra credit. On a phone, turn it sideways.</p></div>
   <div class="card">
     <h3>Machine 1 · Traction Rig</h3>
     <p class="small">A winch pulls a loaded boot across a tray of surface with steadily increasing force. Watch the gauge and the live graph. <b>You</b> calculate μ from the numbers.</p>
@@ -931,7 +936,7 @@ svg text{font-family:"Work Sans",sans-serif}
     <div class="btnrow"><button id="rg-go" class="gold">▶ Pull</button><button id="rg-log" disabled>📋 Log this trial</button></div>
     <h4 style="margin-top:16px">📊 Rig data</h4>
     <div class="tablewrap"><table class="logtab" id="rg-table"></table></div>
-    <div class="btnrow"><button id="rg-copy" class="gold">⧉ Copy data for my Doc</button><button id="rg-clear" class="ghost">Clear table</button></div>
+    <div class="btnrow"><button id="rg-copy" class="gold">⧉ Copy data for my worksheet</button><button id="rg-clear" class="ghost">Clear table</button></div>
     <div class="plotbox"><div class="axes">Graph <select id="rg-y"></select> vs <select id="rg-x"></select> <label><input type="checkbox" id="rg-fit"> best-fit line</label></div><canvas id="rg-plot"></canvas><div class="btnrow"><button class="pngbtn" data-png="rg-plot" data-name="grip-graph">📸 Save image</button><span class="small">Saves your graph as a picture for your worksheet or poster.</span></div><div class="small" id="rg-fitout"></div></div>
   </div>
 
@@ -939,9 +944,10 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="exp"><h4><span class="tag core">⭐ Your experiment</span>Four boots, one surface</h4><p>Choose a surface. Keep the load at 40 kg. Test all four boots (1 trial each). Calculate μ<sub>s</sub> = peak ÷ N and μ<sub>k</sub> = sliding ÷ N for each.</p>
     <div class="q"><div class="q-h">Questions (answer in your worksheet)<span class="q-chip">Doc Q S1–S2</span></div><div class="q-b"><p><b>S1.</b> Paste your data. Calculate μ<sub>s</sub> = peak ÷ N for each boot (show one with units).</p><p><b>S2.</b> Which boot would you wear on this surface, and which would be risky? Use your μ numbers.</p></div></div></div>
   <details class="hint" style="margin-top:16px"><summary>⭐ Go further — optional extra credit (+1 each, up to +2)</summary><div><div class="exp"><h4><span class="tag core">Exp B</span>Does a heavier player get more grip?</h4><p>One boot, one surface. Run at least 5 different loads between 10 and 80 kg. Graph <b>Peak F vs. Normal force N</b> and turn on the best-fit line.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p></div><div class="exp"><h4><span class="tag core">Exp C</span>The surface matrix</h4><p>Measure μ<sub>s</sub> for every boot on <b>two more surfaces</b> (8 more quick trials — your required-experiment surface counts as the third). Build a 4 × 3 table of μ<sub>s</sub> in your Doc.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p></div><div class="exp"><h4><span class="tag core">Exp D</span>Find the slip edge</h4><p>Pick two boot–surface combos (use your required-experiment results). At 7 m/s, shorten the stop time step by step until the player slips. The <b>shortest clean stop time</b> is the edge.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p></div><div class="exp"><h4><span class="tag gold" style="background:var(--gold-100);color:#7a5a00">Bonus · optional</span>Goldilocks boot (+1 extra credit)</h4><p>Find a combo that gives a <b>clean plant</b> from 8 m/s in under 0.8 s without the ⚠️ foot-lock warning. Screenshot it. Then explain what a boot designer would change to make that combo safer. </p></div></div></details>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Paste your Peak F vs. N graph with the best-fit line. What does the slope equal? Why doesn’t a heavier player stop any faster?</p></div><div class="exp"><h4><span class="tag core">Exp C</span>The surface matrix</h4><p>Measure μ<sub>s</sub> for every boot on <b>two more surfaces</b> (8 more quick trials — your required-experiment surface counts as the third). Build a 4 × 3 table of μ<sub>s</sub> in your Doc.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Paste your 4 × 3 μ<sub>s</sub> table. Which boot would you pick for a rainy grass match, 3G turf, and futsal — and why?</p></div><div class="exp"><h4><span class="tag core">Exp D</span>Find the slip edge</h4><p>Pick two boot–surface combos (use your required-experiment results). At 7 m/s, shorten the stop time step by step until the player slips. The <b>shortest clean stop time</b> is the edge.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> For each combo, give the shortest clean stop time and μ<sub>needed</sub> = (v ÷ t) ÷ 9.8. Does it match your μ<sub>s</sub>?</p></div><div class="exp"><h4><span class="tag gold" style="background:var(--gold-100);color:#7a5a00">Bonus · optional</span>Goldilocks boot (+1 extra credit)</h4><p>Find a combo that gives a <b>clean plant</b> from 8 m/s in under 0.8 s without the ⚠️ foot-lock warning. Screenshot it. Then explain what a boot designer would change to make that combo safer. </p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Paste your screenshot and say what a boot designer could change to make that combo safer.</p></div></div></details>
   <details class="hint" style="margin-top:16px"><summary>⭐ Optional: Machine 2 · Plant &amp; Cut test (used by the “Go further” experiments)</summary><div><div class="card">
     <h3>Machine 2 · Plant &amp; Cut test</h3>
     <p class="small">A 70 kg player sprints and tries to stop within your planned stop time. If the stop needs more grip than the boot–surface μ<sub>s</sub>, they slip. Find the edge.</p>
@@ -956,7 +962,7 @@ svg text{font-family:"Work Sans",sans-serif}
     </div>
     <div class="btnrow"><button id="ct-go" class="gold">▶ Sprint &amp; plant</button><button id="ct-log" disabled>📋 Log this trial</button><label class="small"><input type="checkbox" id="ct-fbd" checked> force arrows</label><label class="small"><input type="checkbox" id="ct-slow"> slow-mo</label></div>
     <div class="tablewrap" style="margin-top:12px"><table class="logtab" id="ct-table"></table></div>
-    <div class="btnrow"><button id="ct-copy" class="gold">⧉ Copy data for my Doc</button><button id="ct-clear" class="ghost">Clear table</button></div>
+    <div class="btnrow"><button id="ct-copy" class="gold">⧉ Copy data for my worksheet</button><button id="ct-clear" class="ghost">Clear table</button></div>
   </div></div></details>
   
   
@@ -970,7 +976,7 @@ svg text{font-family:"Work Sans",sans-serif}
   <div class="card"><h3>🔬 Optional: Cleat Autopsy (a great poster image)</h3><p>Photograph the soleplate of your own match boots (and sneakers/turf shoes if you have them). On the photo, label: number of studs, stud shape (conical/bladed/nubs), estimated stud length (use a ruler), and where the studs are concentrated (heel, forefoot, edge). Which sim boot is it closest to?</p></div>
   <div class="choice">
     <div class="opt"><h4>📐 Option 1 · Tilt test (phone level)</h4>
-      <p><b>Need:</b> a stiff board, tray or big hardcover book; 2–3 surface samples (towel, yoga mat, turf doormat, carpet, the board itself); your phone's level/inclinometer (iPhone: Measure app → Level).</p>
+      <p><b>Need:</b> a stiff board, tray or big hardcover book; 2–3 surface samples (towel, yoga mat, turf doormat, carpet, the board itself); your phone's level/inclinometer (iPhone: Measure app → Level · Android: any free “bubble level” app).</p>
       <ol class="steps"><li>Put your boot on the surface sample on the board. Put something heavy in it (a full water bottle) so it doesn't tip.</li><li>Slowly lift one end. Stop the instant the boot starts to slide.</li><li>Lay your phone on the board to read the angle θ.</li><li>μ<sub>s</sub> = tan θ (use the tan button on any calculator, degree mode). Do 3 quick tries on one surface and average them.</li></ol>
       <details class="hint"><summary>💡 Why tan θ?</summary><div>On a ramp, gravity's pull down the slope is mg·sinθ and the normal force is mg·cosθ. Right at slipping, friction = μ<sub>s</sub>N, so μ<sub>s</sub> = sinθ ÷ cosθ = tanθ. (We'll unpack this in the Dec 8 Zoom.)</div></details></div>
     <div class="opt"><h4>🧳 Option 2 · Pull test (luggage or spring scale)</h4>
@@ -979,7 +985,7 @@ svg text{font-family:"Work Sans",sans-serif}
       <p class="small">Scale in kg? Multiply by 9.8 to get newtons.</p></div>
     <div class="opt"><h4>🎨 Option 3 · Strobe photo of your plant (art + data)</h4>
       <p><b>Great for designers.</b> You make a multi-exposure image of yourself sprinting and stopping, then measure your own braking.</p>
-      <ol class="steps"><li>Put two cones 2 m apart on your training surface (your ruler). Film from the side, phone held still.</li><li>Sprint in and plant to a hard stop next to the cones. Do a couple of runs and keep your best.</li><li>Open the <a href="#hub-studio">Design Studio → Strobe Photo Maker</a>, upload your best clip, choose “Ghost” blend, 8–10 exposures.</li><li>Set the scale with the cone gap, mark your hip in each exposure. You get your speed before the plant and how long you took to stop.</li><li>a = v ÷ t, then μ<sub>needed</sub> = a ÷ 9.8. Put your speed, stop time and μ<sub>needed</sub> in F1.</li></ol></div>
+      <ol class="steps"><li>Put two cones 2 m apart on your training surface (your ruler). Film from the side, phone held still.</li><li>Sprint in and plant to a hard stop next to the cones. Do a couple of runs and keep your best.</li><li>Open the <a href="#hub-studio">Design Studio → Strobe Photo Maker</a>, upload your best clip, choose “Ghost” blend, 8–10 exposures.</li><li>Set the scale with the cone gap, mark your hip in each exposure. You get your speed before the plant and how long you took to stop.</li><li>a = v ÷ t, then μ<sub>needed</sub> = a ÷ 9.8. Put your speed, stop time and μ<sub>needed</sub> in F1.</li><li><b>Then come back here</b> (top menu → your track → 3 · Field) and answer F1 and F2. The Design Studio shows you how to get the image and numbers into F1.</li></ol></div>
   </div>
   <div class="q"><div class="q-h">Field questions (10 pts)<span class="q-chip">Doc Q F1–F2</span></div><div class="q-b"><p><b>F1.</b> Your photo, strobe image or clip link, plus your measurements:</p><ul><li>Surface you tested</li><li>Your measurement (angle, peak force or speed + stop time)</li><li>Your μ</li></ul><p><b>F2.</b> In 2–3 sentences: how does your real result compare to the sim? Name one thing that could make your measurement a bit off.</p></div></div>
   <div class="btnrow"><button data-go="grip-product">Next → Step 4 Final Product</button></div>
@@ -987,7 +993,7 @@ svg text{font-family:"Work Sans",sans-serif}
 
 <section class="panel" id="grip-product">
   <div class="shead"><div class="mono">STEP 4 · FINAL PRODUCT · 20 PTS · ~30 MIN</div><h2>Show the world what you found</h2><p>Designer, filmmaker, engineer or writer — pick your format. Same physics standard for all.</p></div>
-  <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Open the <a href="#hub-product">hub → Final Product</a> and pick ONE format. (Designers: also open the <a href="#hub-studio">Design Studio</a>.)</li><li>Build it using what's already in your worksheet. Tick off every item in the list below.</li><li>Paste the link in worksheet P1 and make sure Adam can open it.</li><li>Submit your worksheet on Canvas by Fri Dec 18.</li></ol></div>
+  <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Open the <a href="#hub-product">hub → Final Product</a> and pick ONE format. (Designers: also open the <a href="#hub-studio">Design Studio</a>.)</li><li>Build it using what's already in your worksheet. Tick off every item in the list below.</li><li>Paste the link in worksheet <b>P1</b> (Step 4) and make sure Adam can open it — see “How do I share it?” below. Hand-drawn poster? Paste a photo of it in P1 instead.</li><li>Submit your worksheet on Canvas by Fri Dec 18 — see “How do I submit?” below.</li></ol></div>
   <div class="card">
     <p>The full menu of formats, the rubric and examples are on the <a href="#hub-product">Pitch Lab hub → Final Product</a>. For <b>Grip</b>, your product needs just these 4 things:</p>
     <ul class="checklist"><li>A labeled free-body diagram of a planted foot or braking player (your L1 drawing works!).</li><li>One number from <b>your</b> data (e.g. “FG studs on wet grass: μ = 0.9”).</li><li>A real-world case in 1–2 sentences (the cleat/ACL study or turf vs. grass) with the source.</li><li>One tip for players: which boot for which surface.</li></ul>
@@ -996,6 +1002,8 @@ svg text{font-family:"Work Sans",sans-serif}
       <div class="mini t-water"><h4>🛠 Engineering idea</h4>Design a soleplate for 3G turf that grips for sprints but releases on rotation. Sketch it, explain stud shape/placement with physics, and predict its μ.</div>
     </div>
     <div class="q"><div class="q-h">Submit<span class="q-chip">Doc Q P1</span></div><div class="q-b"><p><b>P1.</b> Paste the link to your final product and set sharing so Adam can view it. Then submit your worksheet on Canvas.</p></div></div>
+    <details class="hint"><summary>🔗 How do I share my product so Adam can open it?</summary><div><b>Canva:</b> Share → “Anyone with the link” → Copy link. <b>Adobe Express:</b> Share → Copy link. <b>Google Slides/Docs/Drive</b> (videos and audio too): Share → General access → YSC Academy → Copy link. <b>YouTube:</b> upload as <b>Unlisted</b> → Share → Copy. <b>Hand-drawn or paper:</b> take a clear photo and paste it straight into P1 — no link needed.</div></details>
+    <details class="hint"><summary>📤 How do I submit my worksheet?</summary><div>In your worksheet, click <b>Share</b> → under “General access” choose <b>YSC Academy</b> (anyone in YSC with the link) → <b>Copy link</b> → paste that link into the Pitch Lab assignment on Canvas. <i>Or</i> File → Download → PDF and upload the PDF to Canvas.</div></details>
   </div>
 </section>
 
@@ -1041,7 +1049,7 @@ svg text{font-family:"Work Sans",sans-serif}
 </nav>
 
 <section class="panel" id="launch-start">
-  <div class="shead"><div class="mono">STEP 0 · 15 MINUTES</div><h2>Your mission</h2><p>By Dec 18 you'll be able to predict a kick's hang time, height and distance from just its speed and angle — and explain why real kicks fall short of the math.</p></div>
+  <div class="shead"><div class="mono">STEP 0 · 5 MINUTES</div><h2>Your mission</h2><p>By Dec 18 you'll be able to predict a kick's hang time, height and distance from just its speed and angle — and explain why real kicks fall short of the math.</p></div>
   <div class="card" id="launch-start-txt">
     <button class="listen" data-target="launch-start-txt" data-title="Start here">🔊 Listen</button>
     <div class="path"><h3>✅ Your path — about 1½ hours total</h3>
@@ -1052,7 +1060,7 @@ svg text{font-family:"Work Sans",sans-serif}
       <label><input type="checkbox" data-tick="launch5"> <span><b>Part 2 (by Fri Dec 18) · Step 4 Final Product:</b> one poster, short video, sketch or article → paste the link in P1. <i>~30 min</i></span></label>
       <label><input type="checkbox" data-tick="launch6"> <span><b>Submit</b> your worksheet + product link on Canvas by <b>Fri Dec 18</b>.</span></label>
     </div>
-    <div class="art"><b>🎨 Into art or design?</b> Look for the pink boxes. Every sim has a <b>📸 Save image</b> button for clean graphics, Step 3 has a <b>Strobe photo</b> option that turns your own kick into a multi-exposure image, and the <a href="#hub-studio">Design Studio</a> has a poster brief, layouts and a color kit.</div>
+    <div class="art"><b>🎨 Into art or design?</b> Look for the pink boxes. Every sim has a <b>📸 Save image</b> button for clean graphics, Step 3 has a <b>Strobe photo</b> option that turns your own kick into a multi-exposure image, and the <a href="#hub-studio">Design Studio</a> has a poster brief, layouts and arrow colors.</div>
     <h3>The big question</h3>
     <p class="big-formula" style="font-size:1.25rem">What launch angle sends a goal kick the farthest — and why isn't the answer the 45° your math teacher told you?</p>
     <p>You already know free fall: things speed up downward at 9.8 m/s². The secret of every kicked ball is that it's <b>falling the whole time</b> — it's just also moving sideways while it does.</p>
@@ -1141,16 +1149,17 @@ svg text{font-family:"Work Sans",sans-serif}
     <div class="btnrow"><button class="do-check">Check my answers</button></div><div class="fb"></div>
     <details class="hint"><summary>💡 Hint for #3–4</summary><div>sin 30° = 0.5 and cos 30° ≈ 0.866. Multiply each by the speed.</div></details>
   </div>
-  <div class="art"><b>🎨 Designers:</b> make your L1 drawing neat and bold — it can become the main graphic on your final poster. Use the <a href="#hub-studio">Pitch Lab color kit</a> so your arrows match the sims.</div>
+  <div class="art"><b>🎨 Designers:</b> make your L1 drawing neat and bold — it can become the main graphic on your final poster. Use the <a href="#hub-studio">arrow colors in the Design Studio</a> so your arrows match the Pitch Lab diagrams.</div>
   <div class="q"><div class="q-h">Learn question (5 pts)<span class="q-chip">Doc Q L1</span></div><div class="q-b">
     <p><b>L1.</b> Sketch the path of a goal kick. At the start, the top, and just before landing, draw the v<sub>x</sub> and v<sub>y</sub> arrows (correct relative lengths!). Photo of a hand drawing is perfect.</p>
+    <details class="hint"><summary>📷 How do I get a photo of my drawing into my worksheet?</summary><div><b>On your phone (easiest):</b> open your worksheet in the Google Docs app → tap ✏️ → tap where L1’s box is → <b>+</b> → <b>Image</b> → <b>From camera</b> (or <b>From photos</b>).<br><b>On a laptop:</b> click in the box → <b>Insert → Image → Upload from computer</b> (AirDrop or email the photo to yourself first), or <b>Insert → Image → Camera</b> to snap it with your webcam.</div></details>
   </div></div>
   <div class="btnrow"><button data-go="launch-lab">Next → Step 2 Sim Lab</button></div>
 </section>
 
 <section class="panel" id="launch-lab">
   <div class="shead"><div class="mono">STEP 2 · SIM LAB · 15 PTS · ~30 MIN</div><h2>The Kick Lab</h2><p>Gravity, optional air drag, and five game situations. Predict first, then kick.</p></div>
-<div class="dothis"><h4>Do this · Step 2 (~30 min)</h4><ol><li>Do the <b>one experiment</b> marked “Your experiment” below the sim: run the trials, press 📋 Log after each one.</li><li>Press <b>⧉ Copy data</b> and paste it into your worksheet (or press 📸 Save image on the graph).</li><li>Answer S1 and S2. <b>Done!</b></li></ol><p class="small" style="margin:6px 0 0">Want more? The “Go further” experiments are optional extra credit. On a phone, turn it sideways.</p></div>
+<div class="dothis"><h4>Do this · Step 2 (~30 min)</h4><ol><li>Scroll to <b>⭐ Your experiment</b> (below the data table) and read its setup. Press <b>Clear table</b> first if there are old trials in it.</li><li>Run the trials; press <b>📋 Log this trial</b> after each one.</li><li>Press <b>⧉ Copy data</b> and paste it into the <b>S1</b> box of your worksheet (Step 2). Want the graph too? Press <b>📸 Save image</b> under the graph — it goes to your Downloads (iPhone: Files app → Downloads) — then in your worksheet: Insert → Image → Upload.</li><li>Answer S1 and S2 in your worksheet. <b>Done!</b></li></ol><p class="small" style="margin:6px 0 0">Want more? The “Go further” experiments are optional extra credit. On a phone, turn it sideways.</p></div>
   <div class="card">
     <p class="small phone-only">📱 Turn your phone sideways for a bigger view of the sim.</p>
     <div class="callout" id="ln-goal" style="margin-top:0"></div>
@@ -1170,16 +1179,17 @@ svg text{font-family:"Work Sans",sans-serif}
   <div class="card">
     <h3>📊 Your data</h3>
     <div class="tablewrap"><table class="logtab" id="ln-table"></table></div>
-    <div class="btnrow"><button id="ln-copy" class="gold">⧉ Copy data for my Doc</button><button id="ln-clear" class="ghost">Clear table</button></div>
+    <div class="btnrow"><button id="ln-copy" class="gold">⧉ Copy data for my worksheet</button><button id="ln-clear" class="ghost">Clear table</button></div>
     <div class="plotbox"><div class="axes">Graph <select id="ln-y"></select> vs <select id="ln-x"></select> <label><input type="checkbox" id="ln-fit"> best-fit line</label></div><canvas id="ln-plot"></canvas><div class="btnrow"><button class="pngbtn" data-png="ln-plot" data-name="launch-graph">📸 Save image</button><span class="small">Saves your graph as a picture for your worksheet or poster.</span></div><div class="small" id="ln-fitout"></div></div>
   </div>
 
- <div class="exp"><h4><span class="tag core">⭐ Your experiment</span>The best angle — vacuum vs. real air</h4><p>Volley at 30 m/s with <b>Sea level</b> air. Test angles 20°, 30°, 40°, 50°, 60° (5 kicks). Then switch to <b>No air</b> and kick 40°, 45° and 50° (3 kicks). Graph Range vs. Angle (the dots are colored by air setting). <i>Tip: if two angles tie, the true best angle is between them — test it!</i></p>
+ <div class="exp"><h4><span class="tag core">⭐ Your experiment</span>The best angle — vacuum vs. real air</h4><p>Set <b>Scenario: Free practice</b>, <b>Kick type: Volley</b>, <b>Kick speed: 30 m/s</b> and <b>Air: Sea level</b>. Test angles 20°, 30°, 40°, 50°, 60° (5 kicks). Then switch to <b>No air</b> and kick 40°, 45° and 50° (3 kicks). Graph Range vs. Angle (the dots are colored by air setting). <i>Tip: if two angles tie, the true best angle is between them — test it!</i></p>
     <div class="q"><div class="q-h">Questions (answer in your worksheet)<span class="q-chip">Doc Q S1–S2</span></div><div class="q-b"><p><b>S1.</b> Paste your Range vs. Angle data and graph (no air and sea level).</p><p><b>S2.</b> Which angle went farthest in each case? Explain why air drag changes the best angle.</p></div></div></div>
   <details class="hint" style="margin-top:16px"><summary>⭐ Go further — optional extra credit (+1 each, up to +2)</summary><div><div class="exp"><h4><span class="tag core">Exp A</span>Test your own prediction</h4><p>Free practice, <b>Air: No air</b>, <b>Kick type: Ground</b>. Calculate a kick's T, H and R first (section 1.3), then enter it. Kick it and log it.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p></div><div class="exp"><h4><span class="tag core">Exp B</span>Hang time is all about v<sub>y</sub></h4><p>No air, ground kick. Run 5 kicks with different speeds and angles. Graph <b>Hang time vs. Max height</b> or calculate v<sub>y</sub> for each and graph T vs. v<sub>y</sub>.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p></div><div class="exp"><h4><span class="tag core">Exp D</span>Altitude: the 2010 World Cup problem</h4><p>Pick one kick. Run it at Sea level and at Johannesburg (thinner air, ρ ≈ 0.95 kg/m³ vs. 1.2). Repeat for 1 more kick.</p>
-    <p class="small">Extra credit: answer in the “Go further” box at the end of your worksheet.</p></div><div class="exp"><h4><span class="tag gold" style="background:var(--gold-100);color:#7a5a00">Bonus · optional</span>Clear all four challenges (+1 extra credit)</h4><p>Goal kick to the striker, Punt hang-time, Chip the keeper and Beat Ederson. Screenshot each success banner with the settings visible. For the chip, explain why <i>neither</i> a low hard shot nor a high soft one works. </p></div></div></details>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Your predicted T, H and R next to the sim’s. What’s the percent difference for each?</p></div><div class="exp"><h4><span class="tag core">Exp B</span>Hang time is all about v<sub>y</sub></h4><p>No air, ground kick. Run 5 kicks with different speeds and angles. Graph <b>Hang time vs. Max height</b> or calculate v<sub>y</sub> for each and graph T vs. v<sub>y</sub>.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Find two very different kicks with the same hang time. What do they have in common? (Look at v<sub>y</sub>.)</p></div><div class="exp"><h4><span class="tag core">Exp D</span>Altitude: the 2010 World Cup problem</h4><p>Pick one kick. Run it at Sea level and at Johannesburg (thinner air, ρ ≈ 0.95 kg/m³ vs. 1.2). Repeat for 1 more kick.</p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Range at sea level vs. Johannesburg for your kicks, and the percent increase. How close is it to Adidas’s ~5% estimate?</p></div><div class="exp"><h4><span class="tag gold" style="background:var(--gold-100);color:#7a5a00">Bonus · optional</span>Clear all four challenges (+1 extra credit)</h4><p>Goal kick to the striker, Punt hang-time, Chip the keeper and Beat Ederson. Screenshot each success banner with the settings visible. For the chip, explain why <i>neither</i> a low hard shot nor a high soft one works. </p>
+    <p><b>✍️ Answer in the ⭐ Go further box (Step 2 of your worksheet):</b> Paste your four success screenshots. For the chip, explain why neither a low hard shot nor a high soft one works.</p></div></div></details>
  
   
   <div class="btnrow"><button data-go="launch-field">Next → Step 3 Field / Film</button></div>
@@ -1197,7 +1207,7 @@ svg text{font-family:"Work Sans",sans-serif}
       <ol class="steps"><li>Find hang time: YouTube speed 0.25, step frames with <kbd>,</kbd> and <kbd>.</kbd> (most broadcasts are 25 or 30 fps).</li><li>Estimate range from pitch markings (penalty box 16.5 m, center circle 9.15 m, halfway line = half the pitch length — look up that stadium's pitch size).</li><li>Work backward to v and θ the same way as Option 1.</li><li>Recreate the kick in the sim with air ON. Does your v and θ land in the same place? Adjust to match.</li></ol></div>
     <div class="opt"><h4>🎨 Option 3 · Strobe photo (art + data)</h4>
       <p><b>Great for designers.</b> One image shows the whole parabola — and lets you measure v<sub>x</sub> and v<sub>y</sub> directly.</p>
-      <ol class="steps"><li>Place two cones 5 m apart along the kick line (your ruler). Film the punt from the side, far enough back to see the whole flight, phone held still.</li><li>Open the <a href="#hub-studio">Design Studio → Strobe Photo Maker</a>, upload the clip, make a 10–12 exposure strobe photo.</li><li>Set the scale with the cones, then mark the ball in each exposure. The tool gives you v<sub>x</sub> and v<sub>y</sub> between marks.</li><li>Check: is v<sub>x</sub> nearly constant? Does v<sub>y</sub> drop by about 9.8 m/s every second?</li><li>Save the image — it makes a stunning poster background.</li></ol></div>
+      <ol class="steps"><li>Place two cones 5 m apart along the kick line (your ruler). Film the punt from the side, far enough back to see the whole flight, phone held still.</li><li>Open the <a href="#hub-studio">Design Studio → Strobe Photo Maker</a>, upload the clip, make a 10–12 exposure strobe photo.</li><li>Set the scale with the cones, then mark the ball in each exposure. The tool gives you v<sub>x</sub> and v<sub>y</sub> between marks.</li><li>Check: is v<sub>x</sub> nearly constant? Does v<sub>y</sub> drop by about 9.8 m/s every second?</li><li>Save the image — it makes a stunning poster background.</li><li><b>Then come back here</b> (top menu → your track → 3 · Field) and answer F1 and F2. The Design Studio shows you how to get the image and numbers into F1.</li></ol></div>
   </div>
   <div class="q"><div class="q-h">Field questions (10 pts)<span class="q-chip">Doc Q F1–F2</span></div><div class="q-b"><p><b>F1.</b> Your photo, strobe image or clip link, plus your measurements:</p><ul><li>Hang time (s)</li><li>Range (m)</li><li>v<sub>x</sub> = R ÷ T and v<sub>y</sub> = 9.8 × T ÷ 2 (m/s)</li></ul><p><b>F2.</b> In 2–3 sentences: how does your real result compare to the sim? Name one thing that could make your measurement a bit off.</p></div></div>
   <div class="btnrow"><button data-go="launch-product">Next → Step 4 Final Product</button></div>
@@ -1205,7 +1215,7 @@ svg text{font-family:"Work Sans",sans-serif}
 
 <section class="panel" id="launch-product">
   <div class="shead"><div class="mono">STEP 4 · FINAL PRODUCT · 20 PTS · ~30 MIN</div><h2>Show the world what you found</h2><p>Designer, filmmaker, engineer or writer — pick your format. Same physics standard for all.</p></div>
-  <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Open the <a href="#hub-product">hub → Final Product</a> and pick ONE format. (Designers: also open the <a href="#hub-studio">Design Studio</a>.)</li><li>Build it using what's already in your worksheet. Tick off every item in the list below.</li><li>Paste the link in worksheet P1 and make sure Adam can open it.</li><li>Submit your worksheet on Canvas by Fri Dec 18.</li></ol></div>
+  <div class="dothis"><h4>Do this · Step 4</h4><ol><li>Open the <a href="#hub-product">hub → Final Product</a> and pick ONE format. (Designers: also open the <a href="#hub-studio">Design Studio</a>.)</li><li>Build it using what's already in your worksheet. Tick off every item in the list below.</li><li>Paste the link in worksheet <b>P1</b> (Step 4) and make sure Adam can open it — see “How do I share it?” below. Hand-drawn poster? Paste a photo of it in P1 instead.</li><li>Submit your worksheet on Canvas by Fri Dec 18 — see “How do I submit?” below.</li></ol></div>
   <div class="card">
     <p>The full menu of formats, the rubric and examples are on the <a href="#hub-product">Pitch Lab hub → Final Product</a>. For <b>Launch</b>, your product needs just these 4 things:</p>
     <ul class="checklist"><li>A labeled trajectory sketch with v<sub>x</sub> and v<sub>y</sub> arrows (your L1 drawing works!).</li><li>One number from <b>your</b> data (e.g. “best angle with air: 40°, 61 m”).</li><li>A real-world case in 1–2 sentences (Ederson’s record or the 2010 World Cup at altitude) with the source.</li><li>One tip for players: what angle to use for a long goal kick or a high punt.</li></ul>
@@ -1214,6 +1224,8 @@ svg text{font-family:"Work Sans",sans-serif}
       <div class="mini t-water"><h4>🛠 Engineering idea</h4>Design a ball-launch machine for training: what speed and angle settings does a coach need for crosses, goal kicks and punts? Back it with your data.</div>
     </div>
     <div class="q"><div class="q-h">Submit<span class="q-chip">Doc Q P1</span></div><div class="q-b"><p><b>P1.</b> Paste the link to your final product and set sharing so Adam can view it. Then submit your worksheet on Canvas.</p></div></div>
+    <details class="hint"><summary>🔗 How do I share my product so Adam can open it?</summary><div><b>Canva:</b> Share → “Anyone with the link” → Copy link. <b>Adobe Express:</b> Share → Copy link. <b>Google Slides/Docs/Drive</b> (videos and audio too): Share → General access → YSC Academy → Copy link. <b>YouTube:</b> upload as <b>Unlisted</b> → Share → Copy. <b>Hand-drawn or paper:</b> take a clear photo and paste it straight into P1 — no link needed.</div></details>
+    <details class="hint"><summary>📤 How do I submit my worksheet?</summary><div>In your worksheet, click <b>Share</b> → under “General access” choose <b>YSC Academy</b> (anyone in YSC with the link) → <b>Copy link</b> → paste that link into the Pitch Lab assignment on Canvas. <i>Or</i> File → Download → PDF and upload the PDF to Canvas.</div></details>
   </div>
 </section>
 
@@ -1298,7 +1310,7 @@ PL.Log = function(opt){
   var thead='<tr><th>#</th>'+this.cols.map(function(c){return '<th>'+c.label+'</th>';}).join('')+'<th></th></tr>';
   this.tb.innerHTML='<thead>'+thead+'</thead><tbody></tbody>';
   this.render();
-  if(opt.copyBtn) opt.copyBtn.onclick=function(){ var t=self.text(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ flash(opt.copyBtn,'✓ Copied — paste into your worksheet'); },function(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); flash(opt.copyBtn,'✓ Copied'); }); };
+  if(opt.copyBtn) opt.copyBtn.onclick=function(){ var t=self.text(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ flash(opt.copyBtn,'✓ Copied — paste it into S1 in your worksheet'); },function(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); flash(opt.copyBtn,'✓ Copied'); }); };
   if(opt.clearBtn){ var armed=false, lab=opt.clearBtn.textContent; opt.clearBtn.onclick=function(){ if(!self.rows.length) return; if(!armed){ armed=true; opt.clearBtn.textContent='Tap again to clear all trials'; setTimeout(function(){ armed=false; opt.clearBtn.textContent=lab; },3000); return; } armed=false; opt.clearBtn.textContent=lab; self.rows=[]; self.save(); }; }
   function flash(b,t){ var o=b.textContent; b.textContent=t; setTimeout(function(){ b.textContent=o; },2200); }
 };
@@ -1999,7 +2011,7 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
 })();
 
 
-document.querySelectorAll("#swatches code").forEach(function(c){ c.style.cursor="pointer"; c.title="Click to copy"; c.onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(c.textContent); var o=c.textContent; c.textContent="copied!"; setTimeout(function(){ c.textContent=o; },1000); }; });
+document.querySelectorAll("#swatches .kitcopy").forEach(function(b){ b.onclick=function(){ var code=b.getAttribute("data-code"), o=b.textContent; try{ navigator.clipboard.writeText(code).then(function(){ b.textContent="✓ Copied "+code; },function(){ b.textContent=code+" (select & copy)"; }); }catch(e){ b.textContent=code+" (select & copy)"; } setTimeout(function(){ b.textContent=o; },1600); }; });
 </script><script>(function(){
   // progress bar
   var bar=document.querySelector('.progress');
