@@ -408,7 +408,15 @@ svg text{font-family:"Work Sans",sans-serif}
       <li><b>Pick start and end:</b> drag the sliders to the moment the ball leaves the foot and the moment it lands.</li>
       <li><b>Blend:</b> “Lighten” if the ball is brighter than the background (white ball, grass), “Darken” if it's darker (ball against sky), “Ghost” for a person.</li>
       <li>Press <b>Make strobe photo</b>, then <b>Save image</b>.</li>
-      <li><b>Measure (for Step 3):</b> 📏 set the scale by clicking the two cones, then 🎯 click the ball in each exposure. Copy the table into your worksheet.</li></ol></div>
+      <li><b>Measure (for Step 3):</b> type the real distance between your cones in the box, press 📏 <b>Set scale</b> and click the two cones, then press 🎯 <b>Mark the ball</b> and click the ball in each exposure, in order.</li></ol>
+      <p class="small" style="margin:8px 0 0"><b>Background looks smeared or wavy?</b> The camera moved while filming. Re-film with the phone resting on something solid — only the ball should move.</p></div>
+    <div id="sb-last" class="callout" style="display:none">
+      <h4 style="margin:0 0 6px">📂 Your last strobe photo <span class="small">(saved on this device · <span id="sb-last-when"></span>)</span></h4>
+      <img id="sb-last-img" alt="Your last strobe photo" style="width:100%;max-width:640px;border-radius:10px;display:block">
+      <pre id="sb-last-table" class="small" style="white-space:pre-wrap;margin:8px 0"></pre>
+      <div class="btnrow"><button id="sb-last-save" class="pngbtn">📸 Save this image</button><button id="sb-last-copy" class="gold">⧉ Copy these measurements</button><button id="sb-last-del" class="ghost">Delete</button></div>
+      <p class="small" style="margin:6px 0 0">Only this device and browser keep this copy. To make a new one, just choose another video below.</p>
+    </div>
     <div class="btnrow"><label class="btn gold" style="cursor:pointer">📂 Choose a video<input type="file" id="sb-file" accept="video/*" style="display:none"></label></div>
     <p class="small" id="sb-msg">No video yet.</p>
     <video id="sb-video" muted playsinline preload="auto" style="display:none"></video>
@@ -424,7 +432,14 @@ svg text{font-family:"Work Sans",sans-serif}
       <canvas id="sb-canvas" width="960" height="540"></canvas>
       <div class="tablewrap" style="margin-top:10px"><table class="logtab" id="sb-table"></table></div>
       <div class="btnrow"><button id="sb-copy" class="gold">⧉ Copy measurements</button></div>
-      <p class="small">Times are video times. If you filmed in slow-mo (e.g. 240 fps played back at 30 fps), divide the times by the slow-down factor (×8) and multiply the speeds by it.</p>
+      <p class="small" id="sb-saved"></p>
+      <div class="dothis"><h4>✅ Done? Put it in your worksheet (Step 3, F1)</h4><ol>
+        <li>Press <b>📸 Save image</b>. Where it goes: <b>laptop</b> → your Downloads folder · <b>iPhone</b> → Files app → Downloads (open it, tap Share → Save Image to put it in Photos) · <b>Android</b> → Files or Downloads.</li>
+        <li>Open your worksheet and click in the <b>F1</b> box. <b>Laptop:</b> Insert → Image → Upload from computer. <b>Phone (Google Docs app):</b> tap ✏️ → <b>+</b> → Image.</li>
+        <li>Press <b>⧉ Copy measurements</b> and paste the table into F1 under the image.</li>
+        <li>Want it on your poster? The same saved image drops straight into Canva or Adobe Express.</li></ol>
+        <p class="small" style="margin:6px 0 0">This page keeps a copy of your <b>latest</b> strobe photo on this device only (look for “📂 Your last strobe photo” above). Your worksheet is the place it's safe everywhere — so do steps 1–3 before you close the page.</p></div>
+      <p class="small">Distances count <b>forward</b> (the direction the ball travels) as positive, whichever way it moves across the screen. Times are video times. If you filmed in slow-mo (e.g. 240 fps played back at 30 fps), divide the times by the slow-down factor (×8) and multiply the speeds by it.</p>
     </div>
   </div>
 
@@ -1942,7 +1957,7 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
     for(var i=1;i<n;i++){ msg('Building your strobe photo… (frame '+(i+1)+' of '+n+')'); await seek(a+i*dt);
       if(blend==='ghost'){ c.globalCompositeOperation='source-over'; c.globalAlpha=0.35; } else { c.globalCompositeOperation=blend; c.globalAlpha=1; }
       c.drawImage(vid,0,0,W,H); }
-    c.globalCompositeOperation='source-over'; c.globalAlpha=1; base=c.getImageData(0,0,W,H);
+    c.globalCompositeOperation='source-over'; c.globalAlpha=1; base=c.getImageData(0,0,W,H); autosave('');
     msg('✅ Done! '+n+' exposures, '+dt.toFixed(3)+' s apart in video time. <b>Slow-mo video?</b> Divide by the slow-down factor (e.g. 240 fps played at 30 fps = ×8 slower) to get real time. Now save it, or measure it below.'); };
   $('sb-save').onclick=function(){ PL.savePNG(cv,'strobe-photo.png'); };
   $('sb-scale').onclick=function(){ if(!base){ msg('Make the strobe photo first.'); return; } mode='scale'; scalePts=[]; msg('📏 Check the distance in the box is right, then click the two ends of it on the photo (e.g. the two cones).'); };
@@ -1954,12 +1969,32 @@ GRIP.drawShoe=function(c,s,x,y,L,sink){ /* x = heel-left, y = ground level, L = 
   function renderMarks(){ if(!base) return; c.putImageData(base,0,0); var s=Math.max(2,cv.width/500);
     if(scalePts.length){ c.strokeStyle='#f4d98a'; c.fillStyle='#f4d98a'; c.lineWidth=2*s; c.beginPath(); scalePts.forEach(function(p,i){ i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]); c.fillRect(p[0]-3*s,p[1]-3*s,6*s,6*s); }); c.stroke(); }
     marks.forEach(function(p,i){ c.strokeStyle='#ff3b30'; c.lineWidth=2*s; c.beginPath(); c.arc(p[0],p[1],7*s,0,7); c.stroke(); c.fillStyle='#ff3b30'; c.font='700 '+(12*s)+'px sans-serif'; c.fillText(i+1,p[0]+9*s,p[1]-9*s); });
-    var rows=marks.map(function(p,i){ var x=(p[0]-marks[0][0])*mPerPx, y=-(p[1]-marks[0][1])*mPerPx, vx='',vy='';
-      if(i>0){ vx=((p[0]-marks[i-1][0])*mPerPx/dt).toFixed(2); vy=(-(p[1]-marks[i-1][1])*mPerPx/dt).toFixed(2); }
+    var dir=(marks.length>1 && marks[marks.length-1][0]<marks[0][0])?-1:1; /* forward = positive, whichever way the ball goes */
+    var rows=marks.map(function(p,i){ var x=dir*(p[0]-marks[0][0])*mPerPx, y=-(p[1]-marks[0][1])*mPerPx, vx='',vy='';
+      if(i>0){ vx=(dir*(p[0]-marks[i-1][0])*mPerPx/dt).toFixed(2); vy=(-(p[1]-marks[i-1][1])*mPerPx/dt).toFixed(2); }
       return [i+1,(i*dt).toFixed(3),x.toFixed(2),y.toFixed(2),vx,vy]; });
     $('sb-table').innerHTML='<tr><th>#</th><th>t (s, video)</th><th>x (m)</th><th>y (m)</th><th>vx (m/s)</th><th>vy (m/s)</th></tr>'+(rows.length?rows.map(function(r){ return '<tr>'+r.map(function(v){return '<td>'+v+'</td>';}).join('')+'</tr>'; }).join(''):'<tr><td colspan="6" class="small">No marks yet.</td></tr>');
-    $('sb-copy').onclick=function(){ var t='#\tt(s)\tx(m)\ty(m)\tvx(m/s)\tvy(m/s)\n'+rows.map(function(r){return r.join('\t');}).join('\n'); if(navigator.clipboard) navigator.clipboard.writeText(t); $('sb-copy').textContent='✓ Copied'; setTimeout(function(){ $('sb-copy').textContent='⧉ Copy measurements'; },1500); };
+    var tableText='#\tt(s)\tx(m)\ty(m)\tvx(m/s)\tvy(m/s)\n'+rows.map(function(r){return r.join('\t');}).join('\n');
+    $('sb-copy').onclick=function(){ copyText(tableText,$('sb-copy'),'⧉ Copy measurements'); };
+    autosave(rows.length?tableText:'');
   }
+  function copyText(t,btn,label){ var ok=function(){ btn.textContent='✓ Copied — paste it into worksheet F1'; setTimeout(function(){ btn.textContent=label; },2200); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(t); ok(); }); } else { fb(t); ok(); } }
+  function fb(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); }
+  /* ---- keep the latest strobe photo + table on this device ---- */
+  var KEY='ysc-phys-pl-strobe-last', saveTimer=null;
+  function autosave(tableText){ clearTimeout(saveTimer); saveTimer=setTimeout(function(){
+    try{ var w=Math.min(960,cv.width), h=Math.round(w*cv.height/cv.width), t=document.createElement('canvas'); t.width=w; t.height=h; t.getContext('2d').drawImage(cv,0,0,w,h);
+      var rec={img:t.toDataURL('image/jpeg',0.82),table:tableText,when:new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+      localStorage.setItem(KEY,JSON.stringify(rec)); $('sb-saved').textContent='💾 Auto-saved on this device ('+rec.when+'). You\'ll find it in the “Your last strobe photo” box above next time you open this page here.'; showLast(); }
+    catch(e){ $('sb-saved').textContent='⚠️ This browser won\'t let the page keep a copy — use 📸 Save image and ⧉ Copy measurements before you leave.'; } },400); }
+  function showLast(){ var rec=null; try{ rec=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} var box=$('sb-last'); if(!rec||!box) return;
+    box.style.display='block'; $('sb-last-when').textContent=rec.when; $('sb-last-img').src=rec.img;
+    $('sb-last-table').textContent=rec.table||'(no measurements yet)';
+    $('sb-last-save').onclick=function(){ var a=document.createElement('a'); a.href=rec.img; a.download='strobe-photo.jpg'; document.body.appendChild(a); a.click(); a.remove(); this.textContent='✓ Saved — check your Downloads'; var b=this; setTimeout(function(){ b.textContent='📸 Save this image'; },2200); };
+    $('sb-last-copy').onclick=function(){ copyText(rec.table||'',this,'⧉ Copy these measurements'); };
+    $('sb-last-del').onclick=function(){ try{ localStorage.removeItem(KEY); }catch(e){} box.style.display='none'; }; }
+  showLast();
 })();
 
 
